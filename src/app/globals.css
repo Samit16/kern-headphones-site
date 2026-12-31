@@ -187,6 +187,34 @@ body {
   color: #eef4f6;
 }
 
+@keyframes kern-float-y {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes kern-float-y-reverse {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.kern-float-headphone {
+  animation: kern-float-y 6s ease-in-out infinite;
+}
+
+.kern-float-bubbles {
+  animation: kern-float-y-reverse 7.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

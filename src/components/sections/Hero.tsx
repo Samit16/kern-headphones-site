@@ -1,100 +1,109 @@
 import Image from "next/image";
-import { ArrowDownRight } from "lucide-react";
-import { PRODUCT_ASSETS } from "@/lib/constants/product";
+import { ASSET_MANIFEST } from "@/data/assets";
 
 export function Hero() {
   return (
     <section
       id="hero"
       data-chapter="hero"
-      className="relative min-h-[96svh] w-full overflow-hidden flex flex-col justify-between pt-20 pb-10 md:pt-24 md:pb-12"
+      className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-[72px]"
     >
-      {/* Dramatic radial studio spotlight behind center hardware */}
+      {/* z-0: Deep slate-teal studio background + centered-right radial atmospheric glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 48%, rgba(36, 70, 83, 0.56) 0%, rgba(16, 47, 56, 0.34) 38%, rgba(6, 14, 18, 0.94) 74%)",
+            "radial-gradient(ellipse 56% 52% at 54% 48%, rgba(110, 155, 168, 0.14) 0%, transparent 70%), linear-gradient(180deg, #09181D 0%, #071417 55%, #050E11 100%)",
         }}
       />
 
-      {/* Full-bleed monumental display type sliced by enlarged 3/4 hardware centerpiece */}
-      <div className="relative flex-1 flex items-center justify-center py-6 md:py-4">
-        <div
-          aria-hidden="true"
-          data-hero-bg-type
-          className="pointer-events-none select-none absolute inset-x-0 flex flex-col items-center justify-center text-center z-0 overflow-hidden"
-        >
-          <span className="font-display font-extrabold uppercase bg-gradient-to-b from-[#EEF4F6]/36 to-[#EEF4F6]/14 bg-clip-text text-transparent text-[clamp(5.8rem,17.5vw,20.5rem)] leading-[0.82] tracking-[-0.055em] whitespace-nowrap">
-            PURE
-          </span>
-          <span className="font-display font-extrabold uppercase bg-gradient-to-b from-[#EEF4F6]/38 to-[#EEF4F6]/16 bg-clip-text text-transparent text-[clamp(5.8rem,17.5vw,20.5rem)] leading-[0.82] tracking-[-0.055em] whitespace-nowrap">
-            SIGNAL
-          </span>
-        </div>
+      {/* z-0: Subtle film grain overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(239, 245, 246, 0.5) 0.5px, transparent 0.5px)",
+          backgroundSize: "4px 4px",
+        }}
+      />
 
-        {/* Enlarged unboxed hardware slot (~12% larger) */}
-        <div
-          data-hero-product
-          className="relative z-20 h-[60vh] sm:h-[66vh] lg:h-[72vh] max-h-[760px] aspect-square will-change-transform"
-        >
-          <Image
-            src={PRODUCT_ASSETS.heroThreeQuarter}
-            alt="KERN 01 three-quarter studio render with specular rim lighting"
-            fill
-            priority
-            sizes="(max-width: 768px) 90vw, 700px"
-            className="object-contain select-none drop-shadow-[0_32px_64px_rgba(2,6,8,0.88)]"
-          />
+      {/* Centerpiece Layer Stack (z-10 wordmark / z-20 headphones / z-30 glass bubbles) */}
+      <div className="relative flex-1 w-full flex items-center justify-center px-4 md:px-10 py-4">
+        <div className="relative w-full max-w-[1440px] flex items-center justify-center min-h-[420px] sm:min-h-[480px] lg:min-h-[560px]">
+          {/* z-10: Giant Monumental Extended KERN Wordmark (behind product) */}
+          <div
+            aria-hidden="true"
+            data-hero-bg-type
+            className="pointer-events-none select-none absolute inset-x-0 flex items-center justify-center z-10 -translate-y-[6%]"
+          >
+            <h1 className="font-display font-black uppercase text-[clamp(4.6rem,16.5vw,18.5rem)] leading-[0.82] tracking-[-0.04em] bg-clip-text text-transparent origin-center scale-x-[1.18] whitespace-nowrap"
+              style={{
+                backgroundImage:
+                  "linear-gradient(180deg, #EFF5F6 0%, #9AB0B6 62%, rgba(111, 135, 142, 0.75) 100%)",
+              }}
+            >
+              KERN
+            </h1>
+          </div>
+
+          {/* z-20: Isolated Gunmetal Headphone Mockup (dead-center, ambient float) */}
+          <div
+            data-hero-product
+            className="relative z-20 flex items-center justify-center will-change-transform"
+          >
+            <Image
+              src={ASSET_MANIFEST.hero.currentSrc}
+              alt="KERN 01 Obsidian Slate over-ear reference headphones"
+              width={1317}
+              height={1194}
+              priority
+              sizes="(max-width: 768px) 75vw, 660px"
+              className="kern-float-headphone w-[75vw] max-w-[360px] sm:w-auto sm:max-w-none sm:h-[56vh] sm:min-h-[380px] sm:max-h-[600px] object-contain select-none drop-shadow-[0_32px_64px_rgba(0,0,0,0.65)]"
+            />
+          </div>
+
+          {/* z-30: 3-Bubble Liquid-Glass Cluster (overlapping right flank & N edge) */}
+          <div
+            data-hero-bubbles
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute right-[2%] sm:right-[4%] md:right-[6%] lg:right-[8%] bottom-[12%] sm:bottom-[10%] lg:bottom-[11%] z-30 will-change-transform"
+          >
+            <Image
+              src={ASSET_MANIFEST.heroBubbles.currentSrc}
+              alt=""
+              width={2304}
+              height={1728}
+              priority
+              sizes="(max-width: 768px) 160px, (max-width: 1024px) 290px, 340px"
+              className="kern-float-bubbles w-[150px] sm:w-[220px] md:w-[290px] lg:w-[340px] h-auto object-contain mix-blend-screen"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Balanced 3-zone bottom anchor bar aligned to unified grid rails */}
-      <div className="kern-container relative z-20 grid grid-cols-1 lg:grid-cols-12 items-end gap-6 pt-4">
-        {/* Left: Crisp 2-line manifesto */}
-        <div data-hero-copy className="lg:col-span-5">
-          <h1 className="font-display font-extrabold uppercase text-[#EEF4F6] text-[clamp(1.75rem,3.1vw,2.75rem)] leading-[0.95] tracking-[-0.04em]">
-            <span data-hero-line className="block pb-[0.06em]">
-              SILENCE × SIGNAL.
-            </span>
-          </h1>
-          <p
-            data-hero-sub
-            className="mt-2.5 text-[15px] md:text-[16px] text-[#D6E0E2]/82 max-w-md leading-[1.55]"
-          >
-            Machined 6061-T6 acoustic architecture built for reference isolation.
+      {/* z-40: Technical Micro-Labels & Corner Anchors */}
+      <div
+        data-hero-copy
+        className="relative z-40 w-full px-6 md:px-10 pb-7 md:pb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+      >
+        <div className="max-w-[280px]">
+          <p className="text-[12px] leading-relaxed text-[#9DB1B6]">
+            Precision-machined acoustic architecture crafted for uncolored
+            reference monitoring and sustained listening.
+          </p>
+          <p className="mt-2 font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8]">
+            {"SYS_01 // OPEN-BACK REFERENCE MONITOR"}
           </p>
         </div>
 
-        {/* Center: Compact scroll/spec stamp */}
-        <div
+        <p
           data-hero-id
-          className="hidden lg:flex lg:col-span-3 justify-center pb-2"
+          className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8] sm:text-right"
         >
-          <span className="kern-mono-tag text-[11px] text-[#A2B2B6]/80 whitespace-nowrap">
-            ↓ SCROLL — 01 / 06
-          </span>
-        </div>
-
-        {/* Right: Larger grounded pill CTAs */}
-        <div className="lg:col-span-4 flex flex-wrap items-center lg:justify-end gap-4">
-          <a
-            href="#expression"
-            className="inline-flex items-center gap-2 rounded-full bg-[#EEF4F6] text-[#060E12] min-h-[46px] px-7 text-[12px] font-bold uppercase tracking-[0.12em] hover:bg-[#D6E0E2] hover:translate-y-[-1px] transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]"
-          >
-            <span>RESERVE — $490</span>
-            <ArrowDownRight className="w-4 h-4" />
-          </a>
-
-          <a
-            href="#bento-specs"
-            data-hero-scroll
-            className="kern-glass inline-flex items-center rounded-full min-h-[46px] px-6 font-mono-tech text-[12px] tracking-[0.1em] uppercase text-[#EEF4F6] hover:border-[#EEF4F6]/45 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]"
-          >
-            SPECS
-          </a>
-        </div>
+          20HZ — 40KHZ &nbsp;•&nbsp; 50MM BERYLLIUM
+        </p>
       </div>
     </section>
   );

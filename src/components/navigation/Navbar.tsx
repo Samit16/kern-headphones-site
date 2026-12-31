@@ -52,28 +52,28 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-[background-color,backdrop-filter] duration-300",
-        scrolled ? "bg-[#060E12]/82 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "bg-[#071417]/82 backdrop-blur-xl" : "bg-transparent"
       )}
     >
       <nav
         aria-label="Primary navigation"
-        className="kern-container h-[72px] flex items-center justify-between gap-4"
+        className="w-full px-6 md:px-10 h-[72px] flex items-center justify-between gap-4"
       >
-        {/* Left: Brand wordmark + readable SYS_01 */}
+        {/* Left: KERN + SYS_01 */}
         <a
           href="#hero"
-          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6] rounded-md py-1"
+          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6] rounded-md py-1"
         >
-          <span className="font-display font-extrabold text-[15px] tracking-[0.26em] uppercase text-[#EEF4F6]">
+          <span className="font-display font-black text-[15px] tracking-[0.08em] uppercase text-[#EFF5F6]">
             KERN
           </span>
-          <span className="hidden sm:inline kern-mono-tag text-[11px] text-[#A2B2B6]/85">
+          <span className="hidden sm:inline font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8]">
             SYS_01
           </span>
         </a>
 
-        {/* Center: Larger, cleaner frosted pill dock with subtle active highlight */}
-        <ul className="hidden lg:flex items-center gap-1 rounded-full kern-glass px-1.5 py-1.5">
+        {/* Center: Translucent glassmorphic pill container */}
+        <ul className="hidden lg:flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md px-2 py-1.5">
           {NAV_LINKS.map((link) => {
             const isActive = activeChapter === link.chapterId;
             return (
@@ -81,17 +81,17 @@ export function Navbar() {
                 <a
                   href={link.href}
                   className={cn(
-                    "relative z-10 block font-mono-tech text-[12px] tracking-[0.08em] uppercase px-4 py-1.5 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]",
+                    "relative z-10 block font-mono-tech text-[11px] tracking-[0.12em] uppercase px-4 py-1.5 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]",
                     isActive
-                      ? "text-[#EEF4F6] font-medium"
-                      : "text-[#D6E0E2]/70 hover:text-[#EEF4F6]"
+                      ? "text-[#EFF5F6]"
+                      : "text-[#8DA2A8] hover:text-[#EFF5F6]"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#EEF4F6]/14 border border-[#EEF4F6]/22 -z-10"
+                      className="absolute inset-0 rounded-full bg-white/12 -z-10"
                     />
                   )}
                   {link.label}
@@ -101,11 +101,11 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Right: Single highest-contrast pill CTA + mobile trigger */}
+        {/* Right: Solid ice-white pill CTA + mobile trigger */}
         <div className="flex items-center gap-3">
           <a
             href="#expression"
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#EEF4F6] text-[#060E12] min-h-[42px] px-6 text-[12px] font-bold uppercase tracking-[0.12em] hover:bg-[#D6E0E2] hover:translate-y-[-1px] transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]"
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#EFF5F6] text-[#071417] font-mono-tech text-[11px] font-semibold tracking-[0.1em] uppercase px-5 py-2.5 hover:bg-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]"
           >
             PRE-ORDER — $490
           </a>
@@ -115,7 +115,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden p-2.5 rounded-full kern-glass text-[#EEF4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]"
+            className="lg:hidden p-2.5 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-md text-[#EFF5F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -126,12 +126,12 @@ export function Navbar() {
       <div
         aria-hidden="true"
         className={cn(
-          "w-full h-px bg-[#EEF4F6]/10 transition-opacity duration-300",
+          "w-full h-px bg-[#EFF5F6]/10 transition-opacity duration-300",
           scrolled ? "opacity-100" : "opacity-0"
         )}
       >
         <div
-          className="h-full bg-[#EEF4F6]/70 origin-left will-change-transform"
+          className="h-full bg-[#EFF5F6]/70 origin-left will-change-transform"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
@@ -144,19 +144,19 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden bg-[#060E12]/96 backdrop-blur-xl border-b border-[#EEF4F6]/15"
+            className="lg:hidden bg-[#071417]/96 backdrop-blur-xl border-b border-white/10"
           >
-            <div className="kern-container py-6 flex flex-col gap-2.5">
+            <div className="px-6 py-6 flex flex-col gap-2.5">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "font-mono-tech text-[13px] tracking-[0.08em] uppercase py-3 px-4 rounded-xl border transition-colors",
+                    "font-mono-tech text-[12px] tracking-[0.12em] uppercase py-3 px-4 rounded-xl border transition-colors",
                     activeChapter === link.chapterId
-                      ? "text-[#EEF4F6] bg-[#102F38]/70 border-[#EEF4F6]/25"
-                      : "text-[#D6E0E2]/75 border-transparent"
+                      ? "text-[#EFF5F6] bg-white/10 border-white/20"
+                      : "text-[#8DA2A8] border-transparent"
                   )}
                 >
                   {link.label}
@@ -165,7 +165,7 @@ export function Navbar() {
               <a
                 href="#expression"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-full bg-[#EEF4F6] text-[#060E12] min-h-[46px] px-6 text-[12px] font-bold uppercase tracking-[0.12em]"
+                className="mt-2 inline-flex items-center justify-center rounded-full bg-[#EFF5F6] text-[#071417] font-mono-tech min-h-[44px] px-6 text-[11px] font-semibold tracking-[0.1em] uppercase"
               >
                 PRE-ORDER — $490
               </a>

@@ -16,11 +16,19 @@ export interface AssetSlot {
 export const ASSET_MANIFEST: Record<string, AssetSlot> = {
   hero: {
     id: "hero",
-    currentSrc: "/images/hero/kern-01-threequarter.svg",
-    targetFilename: "/assets/hero-headphones.png",
-    aspectRatio: "1:1 (transparent PNG)",
-    recommendedSize: "1800×1800",
-    lightingNote: "3/4 angle, strong cool silver rim light, dark shadow side, soft contact shadow.",
+    currentSrc: "/images/hero_headphone_mockup.png",
+    targetFilename: "/images/hero_headphone_mockup.png",
+    aspectRatio: "1317:1194 (transparent PNG)",
+    recommendedSize: "1317×1194",
+    lightingNote: "Isolated gunmetal / Obsidian Slate 3/4 headphone render with transparent background.",
+  },
+  heroBubbles: {
+    id: "heroBubbles",
+    currentSrc: "/images/bubbles_mockup.png",
+    targetFilename: "/images/bubbles_mockup.png",
+    aspectRatio: "4:3 (transparent PNG)",
+    recommendedSize: "2304×1728",
+    lightingNote: "Isolated 3-bubble liquid-glass cluster, composited with mix-blend-screen.",
   },
   chassisMacro: {
     id: "chassisMacro",

@@ -9,10 +9,8 @@ export function initHeroAnimations(isDesktop: boolean) {
 
   const product = heroSection.querySelector("[data-hero-product]");
   const bgType = heroSection.querySelector("[data-hero-bg-type]");
-  const lines = heroSection.querySelectorAll("[data-hero-line]");
-  const identifier = heroSection.querySelector("[data-hero-id]");
-  const sub = heroSection.querySelector("[data-hero-sub]");
-  const scrollCue = heroSection.querySelector("[data-hero-scroll]");
+  const bubbles = heroSection.querySelector("[data-hero-bubbles]");
+  const copy = heroSection.querySelector("[data-hero-copy]");
 
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
@@ -20,34 +18,34 @@ export function initHeroAnimations(isDesktop: boolean) {
     intro.fromTo(
       bgType,
       { opacity: 0, scale: 0.97 },
-      { opacity: 1, scale: 1, duration: 0.65 }
+      { opacity: 1, scale: 1, duration: 0.7 }
     );
   }
 
   if (product) {
     intro.fromTo(
       product,
-      { opacity: 0, scale: 0.94, y: 16 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.7 },
+      { opacity: 0, scale: 0.94, y: 18 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.75 },
       "-=0.45"
     );
   }
 
-  if (lines.length > 0) {
+  if (bubbles) {
     intro.fromTo(
-      lines,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.55, stagger: 0.08 },
-      "-=0.4"
+      bubbles,
+      { opacity: 0, scale: 0.92, y: 14 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.7 },
+      "-=0.5"
     );
   }
 
-  if (identifier || sub || scrollCue) {
+  if (copy) {
     intro.fromTo(
-      [identifier, sub, scrollCue].filter(Boolean),
-      { y: 12, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.06 },
-      "-=0.35"
+      copy,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.55 },
+      "-=0.4"
     );
   }
 
@@ -66,7 +64,18 @@ export function initHeroAnimations(isDesktop: boolean) {
       product,
       {
         yPercent: isDesktop ? -8 : -4,
-        scale: isDesktop ? 1.06 : 1.02,
+        scale: isDesktop ? 1.05 : 1.02,
+        ease: "none",
+      },
+      0
+    );
+  }
+
+  if (bubbles) {
+    bridge.to(
+      bubbles,
+      {
+        yPercent: isDesktop ? -16 : -8,
         ease: "none",
       },
       0
@@ -77,8 +86,8 @@ export function initHeroAnimations(isDesktop: boolean) {
     bridge.to(
       bgType,
       {
-        yPercent: 12,
-        opacity: 0.35,
+        yPercent: 10,
+        opacity: 0.4,
         ease: "none",
       },
       0
