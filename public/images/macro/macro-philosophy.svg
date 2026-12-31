@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" fill="none">
+  <defs>
+    <radialGradient id="mp-glow" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#45665D" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#244653" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#244653" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mp-arch" x1="120" y1="80" x2="1050" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B6B73"/>
+      <stop offset="35%" stop-color="#28343B"/>
+      <stop offset="70%" stop-color="#1A2227"/>
+      <stop offset="100%" stop-color="#414F57"/>
+    </linearGradient>
+    <linearGradient id="mp-cup" x1="300" y1="450" x2="900" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#46545D"/>
+      <stop offset="45%" stop-color="#21292F"/>
+      <stop offset="100%" stop-color="#13181C"/>
+    </linearGradient>
+    <pattern id="mp-mesh" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#687C83" opacity="0.55"/>
+      <circle cx="9" cy="9" r="1.4" fill="#687C83" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1400" fill="url(#mp-glow)"/>
+  <!-- Extreme architectural macro crop of yoke, hinge, and outer cup chamfer -->
+  <path d="M-40 120 C240 110 420 260 470 520" stroke="url(#mp-arch)" stroke-width="110" stroke-linecap="round"/>
+  <path d="M-40 120 C240 110 420 260 470 520" stroke="#A2B2B6" stroke-opacity="0.22" stroke-width="3" fill="none"/>
+  <rect x="415" y="450" width="94" height="240" rx="47" fill="url(#mp-arch)" stroke="#657C75" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="462" cy="610" r="44" fill="#1C242A" stroke="#7A8E96" stroke-width="2.5"/>
+  <circle cx="462" cy="610" r="13" fill="#B9785B" opacity="0.85"/>
+  <path d="M462 654 C420 790 400 980 430 1220" stroke="url(#mp-arch)" stroke-width="44" stroke-linecap="round"/>
+  <ellipse cx="690" cy="1010" rx="340" ry="520" transform="rotate(-8 690 1010)" fill="url(#mp-cup)" stroke="#687C83" stroke-width="3"/>
+  <ellipse cx="675" cy="1010" rx="245" ry="395" transform="rotate(-8 675 1010)" fill="#101519" stroke="#3F4D56" stroke-width="2"/>
+  <ellipse cx="675" cy="1010" rx="235" ry="382" transform="rotate(-8 675 1010)" fill="url(#mp-mesh)"/>
+  <path d="M440 650 C340 840 335 1120 445 1350" stroke="#D6E0E2" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round"/>
+</svg>

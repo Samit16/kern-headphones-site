@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="c3-spot" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#EEF4F6" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#244653" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#060E12"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="#060E12"/>
+  <rect width="600" height="800" fill="url(#c3-spot)"/>
+  <!-- Desk horizon & fader console -->
+  <line x1="0" y1="560" x2="600" y2="560" stroke="#EEF4F6" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="48" y="560" width="504" height="240" fill="#091318"/>
+  <line x1="115" y1="620" x2="115" y2="720" stroke="#687C83" stroke-width="2"/>
+  <rect x="105" y="646" width="20" height="10" rx="2" fill="#B9785B"/>
+  <line x1="175" y1="620" x2="175" y2="720" stroke="#687C83" stroke-width="2"/>
+  <rect x="165" y="675" width="20" height="10" rx="2" fill="#EEF4F6"/>
+  <!-- Overhead spotlighted KERN 01 on desk -->
+  <path d="M165 360 C162 218 232 162 330 162 C428 162 498 218 495 360" stroke="#53636D" stroke-width="26" stroke-linecap="round"/>
+  <path d="M165 360 C162 218 232 162 330 162 C428 162 498 218 495 360" stroke="#EEF4F6" stroke-opacity="0.75" stroke-width="2" fill="none"/>
+  <ellipse cx="198" cy="462" rx="52" ry="96" transform="rotate(-7 198 462)" fill="#18232A" stroke="#EEF4F6" stroke-opacity="0.6" stroke-width="2"/>
+  <ellipse cx="462" cy="462" rx="52" ry="96" transform="rotate(7 462 462)" fill="#141E24" stroke="#A2B2B6" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="162" cy="372" r="7" fill="#B9785B"/>
+</svg>

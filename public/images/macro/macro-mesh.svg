@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <pattern id="mm-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.6" fill="#5A6C75" opacity="0.72"/>
+      <circle cx="15" cy="15" r="2.6" fill="#5A6C75" opacity="0.72"/>
+      <circle cx="5" cy="5" r="1.2" fill="#0B1014"/>
+      <circle cx="15" cy="15" r="1.2" fill="#0B1014"/>
+    </pattern>
+    <radialGradient id="mm-vignette" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#17242B" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0E171D" stop-opacity="0.9"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="600" cy="450" rx="460" ry="380" fill="#11181D" stroke="#5B6D77" stroke-width="6"/>
+  <ellipse cx="600" cy="450" rx="420" ry="340" fill="url(#mm-grid)" stroke="#334048" stroke-width="2"/>
+  <ellipse cx="600" cy="450" rx="460" ry="380" fill="url(#mm-vignette)"/>
+</svg>

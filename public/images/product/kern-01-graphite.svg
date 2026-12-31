@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" fill="none">
+  <defs>
+    <radialGradient id="g-ambient" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#2B4652" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#102F38" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#102F38" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-band" x1="220" y1="140" x2="980" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E4952"/>
+      <stop offset="32%" stop-color="#5D6B75"/>
+      <stop offset="55%" stop-color="#283037"/>
+      <stop offset="85%" stop-color="#434E57"/>
+      <stop offset="100%" stop-color="#1E2429"/>
+    </linearGradient>
+    <linearGradient id="g-band-inner" x1="300" y1="210" x2="900" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#181C20"/>
+      <stop offset="50%" stop-color="#262C32"/>
+      <stop offset="100%" stop-color="#14181B"/>
+    </linearGradient>
+    <linearGradient id="g-yoke-l" x1="220" y1="360" x2="360" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5A6771"/>
+      <stop offset="45%" stop-color="#2C353C"/>
+      <stop offset="100%" stop-color="#1B2025"/>
+    </linearGradient>
+    <linearGradient id="g-yoke-r" x1="840" y1="360" x2="980" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B5660"/>
+      <stop offset="50%" stop-color="#242B31"/>
+      <stop offset="100%" stop-color="#171C20"/>
+    </linearGradient>
+    <linearGradient id="g-cup-shell" x1="240" y1="540" x2="480" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#434E57"/>
+      <stop offset="40%" stop-color="#252C32"/>
+      <stop offset="85%" stop-color="#171C20"/>
+      <stop offset="100%" stop-color="#313940"/>
+    </linearGradient>
+    <linearGradient id="g-cup-shell-r" x1="720" y1="540" x2="960" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B454E"/>
+      <stop offset="45%" stop-color="#1F252B"/>
+      <stop offset="90%" stop-color="#14181C"/>
+      <stop offset="100%" stop-color="#2B333A"/>
+    </linearGradient>
+    <linearGradient id="g-cushion" x1="360" y1="560" x2="480" y2="920" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282E34"/>
+      <stop offset="50%" stop-color="#15191D"/>
+      <stop offset="100%" stop-color="#23282D"/>
+    </linearGradient>
+    <pattern id="g-mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#46525C" opacity="0.65"/>
+      <circle cx="6" cy="6" r="0.9" fill="#46525C" opacity="0.65"/>
+    </pattern>
+    <filter id="g-soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <circle cx="600" cy="560" r="520" fill="url(#g-ambient)"/>
+  <ellipse cx="600" cy="1015" rx="280" ry="34" fill="#071217" opacity="0.55" filter="url(#g-soft)"/>
+
+  <!-- Headband outer arch -->
+  <path d="M278 468 C272 222 410 132 600 132 C790 132 928 222 922 468" stroke="url(#g-band)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M278 468 C272 222 410 132 600 132 C790 132 928 222 922 468" stroke="#85959F" stroke-opacity="0.24" stroke-width="2" fill="none"/>
+  <!-- Headband inner cushion -->
+  <path d="M322 430 C328 238 446 168 600 168 C754 168 872 238 878 430" stroke="url(#g-band-inner)" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Left stem & hinge -->
+  <rect x="261" y="458" width="24" height="92" rx="12" fill="url(#g-yoke-l)"/>
+  <circle cx="273" cy="528" r="14" fill="#232A30" stroke="#62717C" stroke-width="1.5"/>
+  <circle cx="273" cy="528" r="4.5" fill="#B9785B" opacity="0.75"/>
+  <!-- Left yoke -->
+  <path d="M273 540 C248 588 238 668 250 744" stroke="url(#g-yoke-l)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M273 540 C298 564 316 588 326 604" stroke="url(#g-yoke-l)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Right stem & hinge -->
+  <rect x="915" y="458" width="24" height="92" rx="12" fill="url(#g-yoke-r)"/>
+  <circle cx="927" cy="528" r="14" fill="#1E242A" stroke="#53606A" stroke-width="1.5"/>
+  <circle cx="927" cy="528" r="4.5" fill="#B9785B" opacity="0.65"/>
+  <!-- Right yoke -->
+  <path d="M927 540 C952 588 962 668 950 744" stroke="url(#g-yoke-r)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M927 540 C902 564 884 588 874 604" stroke="url(#g-yoke-r)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Left Ear Cushion -->
+  <ellipse cx="408" cy="744" rx="78" ry="184" transform="rotate(-7 408 744)" fill="url(#g-cushion)" stroke="#323A42" stroke-width="2"/>
+  <ellipse cx="418" cy="744" rx="46" ry="132" transform="rotate(-7 418 744)" fill="#0D1114"/>
+
+  <!-- Left Ear Cup Shell -->
+  <ellipse cx="338" cy="744" rx="92" ry="178" transform="rotate(-7 338 744)" fill="url(#g-cup-shell)" stroke="#586570" stroke-width="2"/>
+  <!-- Recessed Acoustic Mesh -->
+  <ellipse cx="330" cy="744" rx="64" ry="134" transform="rotate(-7 330 744)" fill="#13181C" stroke="#3F4A54" stroke-width="1.5"/>
+  <ellipse cx="330" cy="744" rx="60" ry="128" transform="rotate(-7 330 744)" fill="url(#g-mesh)"/>
+  <!-- Specular chamfer -->
+  <path d="M276 620 C248 688 248 800 282 872" stroke="#8CA0AC" stroke-opacity="0.28" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Right Ear Cushion -->
+  <ellipse cx="792" cy="744" rx="78" ry="184" transform="rotate(7 792 744)" fill="url(#g-cushion)" stroke="#2C343B" stroke-width="2"/>
+  <ellipse cx="782" cy="744" rx="46" ry="132" transform="rotate(7 782 744)" fill="#0D1114"/>
+
+  <!-- Right Ear Cup Shell -->
+  <ellipse cx="862" cy="744" rx="92" ry="178" transform="rotate(7 862 744)" fill="url(#g-cup-shell-r)" stroke="#4C5862" stroke-width="2"/>
+  <ellipse cx="870" cy="744" rx="64" ry="134" transform="rotate(7 870 744)" fill="#111519" stroke="#37414A" stroke-width="1.5"/>
+  <ellipse cx="870" cy="744" rx="60" ry="128" transform="rotate(7 870 744)" fill="url(#g-mesh)"/>
+  <path d="M924 620 C952 688 952 800 918 872" stroke="#7A8D98" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Minimal physical control & engraving -->
+  <rect x="852" y="886" width="16" height="5" rx="2.5" transform="rotate(7 852 886)" fill="#B9785B" opacity="0.8"/>
+  <text x="273" y="494" text-anchor="middle" fill="#8C9BA5" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="2.5" opacity="0.7">KERN</text>
+</svg>

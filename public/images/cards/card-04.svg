@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="c4-bg" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#45665D"/>
+      <stop offset="55%" stop-color="#29483F"/>
+      <stop offset="100%" stop-color="#091713"/>
+    </linearGradient>
+    <linearGradient id="c4-shaft" x1="40" y1="0" x2="540" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF4F6" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#657C75" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#091713" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#c4-bg)"/>
+  <polygon points="0,0 320,0 600,680 600,800 180,800" fill="url(#c4-shaft)"/>
+  <!-- Architectural concrete plinth & side-profile KERN 01 -->
+  <rect x="170" y="540" width="260" height="260" fill="#13241F" stroke="#EEF4F6" stroke-opacity="0.22" stroke-width="1.5"/>
+  <ellipse cx="300" cy="350" rx="122" ry="168" fill="#192925" stroke="#EEF4F6" stroke-opacity="0.7" stroke-width="2.5"/>
+  <ellipse cx="300" cy="350" rx="84" ry="120" fill="#0B1411" stroke="#657C75" stroke-width="1.5"/>
+  <path d="M300 110 L300 200" stroke="#A2B2B6" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="300" cy="216" r="14" fill="#1D2B27" stroke="#EEF4F6" stroke-opacity="0.65" stroke-width="1.5"/>
+  <circle cx="300" cy="216" r="5" fill="#B9785B"/>
+</svg>

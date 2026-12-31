@@ -1,0 +1,137 @@
+/**
+ * Centralized KERN 01 media manifest.
+ * Swap `currentSrc` for your final studio renders/photography when ready —
+ * every slot preserves its exact aspect ratio and crop across breakpoints.
+ */
+
+export interface AssetSlot {
+  id: string;
+  currentSrc: string;
+  targetFilename: string;
+  aspectRatio: string;
+  recommendedSize: string;
+  lightingNote: string;
+}
+
+export const ASSET_MANIFEST: Record<string, AssetSlot> = {
+  hero: {
+    id: "hero",
+    currentSrc: "/images/hero/kern-01-threequarter.svg",
+    targetFilename: "/assets/hero-headphones.png",
+    aspectRatio: "1:1 (transparent PNG)",
+    recommendedSize: "1800×1800",
+    lightingNote: "3/4 angle, strong cool silver rim light, dark shadow side, soft contact shadow.",
+  },
+  chassisMacro: {
+    id: "chassisMacro",
+    currentSrc: "/images/macro/macro-chassis-rim.svg",
+    targetFilename: "/assets/chassis-macro.jpg",
+    aspectRatio: "5:4",
+    recommendedSize: "1600×1280",
+    lightingNote: "Extreme side-lit macro of anodized 6061-T6 yoke, hinge bevel, and copper pivot.",
+  },
+  carousel01: {
+    id: "carousel01",
+    currentSrc: "/images/cards/card-01.svg",
+    targetFilename: "/assets/carousel-01.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Mastering engineer portrait wearing KERN 01, slate/teal key light.",
+  },
+  carousel02: {
+    id: "carousel02",
+    currentSrc: "/images/cards/card-02.svg",
+    targetFilename: "/assets/carousel-02.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Architectural transit commuter, diagonal cool window beam.",
+  },
+  carousel03: {
+    id: "carousel03",
+    currentSrc: "/images/cards/card-03.svg",
+    targetFilename: "/assets/carousel-03.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Studio console desk rig with overhead spotlight on headphones.",
+  },
+  carousel04: {
+    id: "carousel04",
+    currentSrc: "/images/cards/card-04.svg",
+    targetFilename: "/assets/carousel-04.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Center peak card — sunlit pine/eucalyptus architectural space.",
+  },
+  carousel05: {
+    id: "carousel05",
+    currentSrc: "/images/cards/card-05.svg",
+    targetFilename: "/assets/carousel-05.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Brushed aluminium pivot hinge and copper detent macro.",
+  },
+  carousel06: {
+    id: "carousel06",
+    currentSrc: "/images/cards/card-06.svg",
+    targetFilename: "/assets/carousel-06.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Vocal booth session with condenser mic and rim-lit earcup.",
+  },
+  carousel07: {
+    id: "carousel07",
+    currentSrc: "/images/cards/card-07.svg",
+    targetFilename: "/assets/carousel-07.jpg",
+    aspectRatio: "3:4",
+    recommendedSize: "1080×1440",
+    lightingNote: "Molded hard carry case with coiled braided OFC cable.",
+  },
+  finishObsidian: {
+    id: "finishObsidian",
+    currentSrc: "/images/product/kern-01-graphite.svg",
+    targetFilename: "/assets/finish-obsidian.png",
+    aspectRatio: "1:1 (transparent PNG)",
+    recommendedSize: "1400×1400",
+    lightingNote: "Studio softbox top-down gradient on dark bead-blasted slate finish.",
+  },
+  finishSilver: {
+    id: "finishSilver",
+    currentSrc: "/images/product/kern-01-titanium.svg",
+    targetFilename: "/assets/finish-silver.png",
+    aspectRatio: "1:1 (transparent PNG)",
+    recommendedSize: "1400×1400",
+    lightingNote: "Crisp silver metallic highlights, natural brushed titanium yoke.",
+  },
+  finishPine: {
+    id: "finishPine",
+    currentSrc: "/images/product/kern-01-porcelain.svg",
+    targetFilename: "/assets/finish-pine.png",
+    aspectRatio: "1:1 (transparent PNG)",
+    recommendedSize: "1400×1400",
+    lightingNote: "Diffused softbox light on muted pine-tinted mineral surface.",
+  },
+  bentoWeave: {
+    id: "bentoWeave",
+    currentSrc: "/images/macro/macro-weave.svg",
+    targetFilename: "/assets/bento-weave.jpg",
+    aspectRatio: "4:3",
+    recommendedSize: "1200×900",
+    lightingNote: "Hydrophobic micro-woven acoustic textile macro with crisp grain.",
+  },
+  closingArc: {
+    id: "closingArc",
+    currentSrc: "/images/finale/kern-01-headband-arch.svg",
+    targetFilename: "/assets/closing-arc.png",
+    aspectRatio: "16:6",
+    recommendedSize: "2400×900",
+    lightingNote: "Extreme macro curved spring-steel headband arch silhouette grazing bottom edge.",
+  },
+  footerDunes: {
+    id: "footerDunes",
+    currentSrc: "/images/Footer%20kern.png",
+    targetFilename: "/images/Footer kern.png",
+    aspectRatio: "1918:820",
+    recommendedSize: "1918×820",
+    lightingNote: "Clean text-free ribbed dune landscape with left studio pavilion and right concrete acoustic portal.",
+  },
+};

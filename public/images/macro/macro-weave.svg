@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <radialGradient id="mw-bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#244653" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#102F38"/>
+      <stop offset="100%" stop-color="#060E12"/>
+    </radialGradient>
+    <pattern id="mw-weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 12 H24 M12 0 V24" stroke="#687C83" stroke-opacity="0.4" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="3" fill="#A2B2B6" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="900" fill="url(#mw-bg)"/>
+  <circle cx="450" cy="450" r="360" fill="url(#mw-weave)" stroke="#EEF4F6" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="450" cy="450" r="240" stroke="#B9785B" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 6"/>
+</svg>

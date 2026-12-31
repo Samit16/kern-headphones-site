@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="c5-bg" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172B48"/>
+      <stop offset="60%" stop-color="#102F38"/>
+      <stop offset="100%" stop-color="#060E12"/>
+    </linearGradient>
+    <linearGradient id="c5-metal" x1="150" y1="60" x2="450" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF4F6"/>
+      <stop offset="30%" stop-color="#687C83"/>
+      <stop offset="70%" stop-color="#1E282F"/>
+      <stop offset="100%" stop-color="#0A1014"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#c5-bg)"/>
+  <!-- High-contrast brushed aluminium yoke & copper pivot -->
+  <rect x="242" y="40" width="116" height="310" rx="58" fill="url(#c5-metal)" stroke="#EEF4F6" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="300" cy="350" r="78" fill="#121A20" stroke="#EEF4F6" stroke-opacity="0.72" stroke-width="2.5"/>
+  <circle cx="300" cy="350" r="44" fill="#0B1115" stroke="#687C83" stroke-width="1.5"/>
+  <circle cx="300" cy="350" r="16" fill="#B9785B"/>
+  <path d="M300 428 C236 526 212 640 225 780" stroke="url(#c5-metal)" stroke-width="40" stroke-linecap="round"/>
+  <path d="M300 428 C364 510 398 590 416 680" stroke="url(#c5-metal)" stroke-width="30" stroke-linecap="round"/>
+</svg>

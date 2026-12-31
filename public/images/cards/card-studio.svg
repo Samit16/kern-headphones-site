@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="cs-bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172B48"/>
+      <stop offset="55%" stop-color="#102F38"/>
+      <stop offset="100%" stop-color="#0C222A"/>
+    </linearGradient>
+    <radialGradient id="cs-spot" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#244653" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#102F38" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#cs-bg)"/>
+  <rect width="800" height="1000" fill="url(#cs-spot)"/>
+  <!-- Acoustic desk surface & architectural grid -->
+  <line x1="0" y1="740" x2="800" y2="740" stroke="#D6E0E2" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="80" y="740" width="640" height="260" fill="#0B1B22" opacity="0.65"/>
+  <!-- Studio console fader lines -->
+  <line x1="160" y1="810" x2="160" y2="920" stroke="#687C83" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="150" y="845" width="20" height="10" rx="2" fill="#B9785B" opacity="0.8"/>
+  <line x1="220" y1="810" x2="220" y2="920" stroke="#687C83" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="210" y="870" width="20" height="10" rx="2" fill="#A2B2B6" opacity="0.7"/>
+  <!-- KERN 01 resting on desk -->
+  <path d="M250 480 C246 310 330 245 450 245 C570 245 654 310 650 480" stroke="#424E58" stroke-width="30" stroke-linecap="round"/>
+  <path d="M250 480 C246 310 330 245 450 245 C570 245 654 310 650 480" stroke="#A2B2B6" stroke-opacity="0.28" stroke-width="1.5" fill="none"/>
+  <ellipse cx="290" cy="610" rx="64" ry="120" transform="rotate(-8 290 610)" fill="#20282F" stroke="#5A6973" stroke-width="2"/>
+  <ellipse cx="610" cy="610" rx="64" ry="120" transform="rotate(8 610 610)" fill="#1C2329" stroke="#4C5962" stroke-width="2"/>
+  <circle cx="246" cy="495" r="9" fill="#B9785B" opacity="0.85"/>
+</svg>

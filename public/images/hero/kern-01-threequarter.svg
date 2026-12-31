@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" fill="none">
+  <defs>
+    <radialGradient id="h3-spot" cx="48%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#244653" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#102F38" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060E12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h3-band" x1="260" y1="120" x2="900" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF4F6" stop-opacity="0.85"/>
+      <stop offset="18%" stop-color="#687C83"/>
+      <stop offset="52%" stop-color="#162026"/>
+      <stop offset="85%" stop-color="#33424B"/>
+      <stop offset="100%" stop-color="#0A1014"/>
+    </linearGradient>
+    <linearGradient id="h3-shell-front" x1="280" y1="520" x2="560" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#53636D"/>
+      <stop offset="28%" stop-color="#1F2930"/>
+      <stop offset="76%" stop-color="#0B1115"/>
+      <stop offset="100%" stop-color="#374650"/>
+    </linearGradient>
+    <linearGradient id="h3-shell-back" x1="680" y1="510" x2="940" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#384650"/>
+      <stop offset="50%" stop-color="#141B20"/>
+      <stop offset="100%" stop-color="#090E11"/>
+    </linearGradient>
+    <pattern id="h3-mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#A2B2B6" opacity="0.5"/>
+      <circle cx="6" cy="6" r="0.9" fill="#A2B2B6" opacity="0.5"/>
+    </pattern>
+    <filter id="h3-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <circle cx="580" cy="540" r="520" fill="url(#h3-spot)"/>
+  <ellipse cx="600" cy="1030" rx="290" ry="32" fill="#020608" opacity="0.85" filter="url(#h3-shadow)"/>
+
+  <!-- Three-quarter rotated perspective: back cup slightly smaller & recessed -->
+  <ellipse cx="785" cy="705" rx="76" ry="158" transform="rotate(11 785 705)" fill="#0D1317" stroke="#2D3942" stroke-width="2"/>
+  <ellipse cx="832" cy="705" rx="82" ry="156" transform="rotate(11 832 705)" fill="url(#h3-shell-back)" stroke="#53636D" stroke-width="1.8"/>
+  <ellipse cx="842" cy="705" rx="54" ry="114" transform="rotate(11 842 705)" fill="#090E11" stroke="#303D46" stroke-width="1.2"/>
+  <ellipse cx="842" cy="705" rx="50" ry="108" transform="rotate(11 842 705)" fill="url(#h3-mesh)"/>
+
+  <!-- Sculpted continuous headband arch in 3/4 perspective -->
+  <path d="M312 455 C286 218 426 122 612 132 C780 142 885 245 872 458" stroke="url(#h3-band)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M312 455 C286 218 426 122 612 132" stroke="#EEF4F6" stroke-opacity="0.72" stroke-width="2.5" fill="none"/>
+  <path d="M356 420 C342 238 462 162 612 170 C745 178 830 262 826 432" stroke="#0B1115" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Back stem & hinge -->
+  <rect x="858" y="446" width="22" height="86" rx="11" fill="#1F282E" stroke="#4D5C66" stroke-width="1.2"/>
+  <circle cx="869" cy="512" r="12" fill="#151C21" stroke="#687C83" stroke-width="1.2"/>
+
+  <!-- Front stem, copper pivot & machined yoke -->
+  <rect x="294" y="446" width="28" height="100" rx="14" fill="#2A353D" stroke="#A2B2B6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="308" cy="524" r="16" fill="#151D23" stroke="#EEF4F6" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="308" cy="524" r="5" fill="#B9785B"/>
+  <path d="M308 540 C272 602 262 686 278 764" stroke="#36444E" stroke-width="20" stroke-linecap="round"/>
+  <path d="M308 540 C342 570 364 598 378 618" stroke="#2D3942" stroke-width="15" stroke-linecap="round"/>
+
+  <!-- Front Ear Cushion (prominent angled depth) -->
+  <ellipse cx="468" cy="744" rx="88" ry="192" transform="rotate(-9 468 744)" fill="#12181C" stroke="#3A4750" stroke-width="2"/>
+  <ellipse cx="480" cy="744" rx="52" ry="136" transform="rotate(-9 480 744)" fill="#060A0C"/>
+
+  <!-- Front Ear Cup Shell with crisp silver rim light -->
+  <ellipse cx="386" cy="744" rx="108" ry="188" transform="rotate(-9 386 744)" fill="url(#h3-shell-front)" stroke="#A2B2B6" stroke-width="2.2"/>
+  <ellipse cx="372" cy="744" rx="74" ry="142" transform="rotate(-9 372 744)" fill="#0B1014" stroke="#465560" stroke-width="1.6"/>
+  <ellipse cx="372" cy="744" rx="70" ry="136" transform="rotate(-9 372 744)" fill="url(#h3-mesh)"/>
+
+  <!-- Razor-sharp specular rim highlights -->
+  <path d="M306 610 C270 692 272 806 314 888" stroke="#EEF4F6" stroke-opacity="0.72" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="308" y="486" text-anchor="middle" fill="#D6E0E2" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="2.2" opacity="0.8">KERN</text>
+</svg>

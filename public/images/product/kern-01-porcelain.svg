@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" fill="none">
+  <defs>
+    <radialGradient id="p-ambient" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#D6E0E2" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#294246" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#294246" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p-band" x1="220" y1="140" x2="980" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C2CACD"/>
+      <stop offset="32%" stop-color="#EDF2F3"/>
+      <stop offset="55%" stop-color="#ACB5B8"/>
+      <stop offset="85%" stop-color="#D7DFE1"/>
+      <stop offset="100%" stop-color="#9BA4A8"/>
+    </linearGradient>
+    <linearGradient id="p-band-inner" x1="300" y1="210" x2="900" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A9498"/>
+      <stop offset="50%" stop-color="#A6B0B4"/>
+      <stop offset="100%" stop-color="#7F888C"/>
+    </linearGradient>
+    <linearGradient id="p-yoke-l" x1="220" y1="360" x2="360" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7ECEE"/>
+      <stop offset="45%" stop-color="#B9C2C6"/>
+      <stop offset="100%" stop-color="#9AA3A7"/>
+    </linearGradient>
+    <linearGradient id="p-yoke-r" x1="840" y1="360" x2="980" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DAE1E3"/>
+      <stop offset="50%" stop-color="#AAB3B7"/>
+      <stop offset="100%" stop-color="#8D969A"/>
+    </linearGradient>
+    <linearGradient id="p-cup-shell" x1="240" y1="540" x2="480" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECF0F2"/>
+      <stop offset="42%" stop-color="#CFD7DA"/>
+      <stop offset="85%" stop-color="#A9B2B6"/>
+      <stop offset="100%" stop-color="#DCE2E4"/>
+    </linearGradient>
+    <linearGradient id="p-cup-shell-r" x1="720" y1="540" x2="960" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0E6E8"/>
+      <stop offset="45%" stop-color="#BEC6C9"/>
+      <stop offset="90%" stop-color="#9BA4A8"/>
+      <stop offset="100%" stop-color="#CFD7DA"/>
+    </linearGradient>
+    <linearGradient id="p-cushion" x1="360" y1="560" x2="480" y2="920" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8C1C5"/>
+      <stop offset="50%" stop-color="#8B9599"/>
+      <stop offset="100%" stop-color="#A7B0B4"/>
+    </linearGradient>
+    <pattern id="p-mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#6F7A7E" opacity="0.55"/>
+      <circle cx="6" cy="6" r="0.9" fill="#6F7A7E" opacity="0.55"/>
+    </pattern>
+    <filter id="p-soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <circle cx="600" cy="560" r="520" fill="url(#p-ambient)"/>
+  <ellipse cx="600" cy="1015" rx="280" ry="34" fill="#0A1B1F" opacity="0.48" filter="url(#p-soft)"/>
+
+  <path d="M278 468 C272 222 410 132 600 132 C790 132 928 222 922 468" stroke="url(#p-band)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M278 468 C272 222 410 132 600 132 C790 132 928 222 922 468" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+  <path d="M322 430 C328 238 446 168 600 168 C754 168 872 238 878 430" stroke="url(#p-band-inner)" stroke-width="24" stroke-linecap="round"/>
+
+  <rect x="261" y="458" width="24" height="92" rx="12" fill="url(#p-yoke-l)"/>
+  <circle cx="273" cy="528" r="14" fill="#C4CCD0" stroke="#F0F4F5" stroke-width="1.5"/>
+  <circle cx="273" cy="528" r="4.5" fill="#B9785B" opacity="0.85"/>
+  <path d="M273 540 C248 588 238 668 250 744" stroke="url(#p-yoke-l)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M273 540 C298 564 316 588 326 604" stroke="url(#p-yoke-l)" stroke-width="14" stroke-linecap="round"/>
+
+  <rect x="915" y="458" width="24" height="92" rx="12" fill="url(#p-yoke-r)"/>
+  <circle cx="927" cy="528" r="14" fill="#B4BCC0" stroke="#E2E8EA" stroke-width="1.5"/>
+  <circle cx="927" cy="528" r="4.5" fill="#B9785B" opacity="0.75"/>
+  <path d="M927 540 C952 588 962 668 950 744" stroke="url(#p-yoke-r)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M927 540 C902 564 884 588 874 604" stroke="url(#p-yoke-r)" stroke-width="14" stroke-linecap="round"/>
+
+  <ellipse cx="408" cy="744" rx="78" ry="184" transform="rotate(-7 408 744)" fill="url(#p-cushion)" stroke="#CBD3D6" stroke-width="2"/>
+  <ellipse cx="418" cy="744" rx="46" ry="132" transform="rotate(-7 418 744)" fill="#586165"/>
+
+  <ellipse cx="338" cy="744" rx="92" ry="178" transform="rotate(-7 338 744)" fill="url(#p-cup-shell)" stroke="#F5F8F9" stroke-width="2"/>
+  <ellipse cx="330" cy="744" rx="64" ry="134" transform="rotate(-7 330 744)" fill="#BFC7CA" stroke="#E2E8EA" stroke-width="1.5"/>
+  <ellipse cx="330" cy="744" rx="60" ry="128" transform="rotate(-7 330 744)" fill="url(#p-mesh)"/>
+  <path d="M276 620 C248 688 248 800 282 872" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+
+  <ellipse cx="792" cy="744" rx="78" ry="184" transform="rotate(7 792 744)" fill="url(#p-cushion)" stroke="#B7C0C4" stroke-width="2"/>
+  <ellipse cx="782" cy="744" rx="46" ry="132" transform="rotate(7 782 744)" fill="#586165"/>
+
+  <ellipse cx="862" cy="744" rx="92" ry="178" transform="rotate(7 862 744)" fill="url(#p-cup-shell-r)" stroke="#E3E9EB" stroke-width="2"/>
+  <ellipse cx="870" cy="744" rx="64" ry="134" transform="rotate(7 870 744)" fill="#B0B8BC" stroke="#D2DADF" stroke-width="1.5"/>
+  <ellipse cx="870" cy="744" rx="60" ry="128" transform="rotate(7 870 744)" fill="url(#p-mesh)"/>
+  <path d="M924 620 C952 688 952 800 918 872" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="852" y="886" width="16" height="5" rx="2.5" transform="rotate(7 852 886)" fill="#B9785B" opacity="0.95"/>
+  <text x="273" y="494" text-anchor="middle" fill="#465054" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="2.5" opacity="0.75">KERN</text>
+</svg>

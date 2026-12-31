@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="cc-bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#244653"/>
+      <stop offset="60%" stop-color="#172B48"/>
+      <stop offset="100%" stop-color="#102F38"/>
+    </linearGradient>
+    <linearGradient id="cc-beam" x1="720" y1="0" x2="180" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D6E0E2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#172B48" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#cc-bg)"/>
+  <polygon points="560,0 800,0 800,1000 120,1000" fill="url(#cc-beam)"/>
+  <!-- Architectural transit window mullions -->
+  <line x1="200" y1="0" x2="200" y2="1000" stroke="#D6E0E2" stroke-opacity="0.08" stroke-width="2"/>
+  <line x1="580" y1="0" x2="580" y2="1000" stroke="#D6E0E2" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- Stylized portrait wearing KERN 01 -->
+  <path d="M210 1000 C235 805 290 715 355 675 C368 640 374 600 372 560 C342 522 332 462 336 392 C342 278 416 208 505 212 C590 216 640 286 632 374 C627 420 608 460 588 494 C578 514 578 542 566 566 C548 598 516 614 508 648 C584 694 654 800 688 1000 Z" fill="#111C24"/>
+  <!-- Headphone worn in transit -->
+  <path d="M430 206 C426 244 430 306 440 348" stroke="#657C75" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="444" cy="364" r="9" fill="#2A353D" stroke="#A2B2B6" stroke-width="1.5"/>
+  <circle cx="444" cy="364" r="3" fill="#B9785B"/>
+  <ellipse cx="452" cy="444" rx="48" ry="82" transform="rotate(-5 452 444)" fill="#1D262D" stroke="#A2B2B6" stroke-width="2"/>
+  <ellipse cx="448" cy="444" rx="32" ry="58" transform="rotate(-5 448 444)" fill="#10161B"/>
+</svg>

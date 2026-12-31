@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="c2-bg" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#244653"/>
+      <stop offset="55%" stop-color="#172B48"/>
+      <stop offset="100%" stop-color="#060E12"/>
+    </linearGradient>
+    <linearGradient id="c2-beam" x1="560" y1="0" x2="60" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF4F6" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#A2B2B6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060E12" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#c2-bg)"/>
+  <polygon points="390,0 600,0 600,800 40,800" fill="url(#c2-beam)"/>
+  <!-- Transit glass mullions -->
+  <line x1="150" y1="0" x2="150" y2="800" stroke="#EEF4F6" stroke-opacity="0.16" stroke-width="2"/>
+  <line x1="450" y1="0" x2="450" y2="800" stroke="#EEF4F6" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Commuter profile -->
+  <path d="M90 800 C115 628 168 552 232 518 C244 484 248 448 246 410 C218 372 208 320 214 258 C222 158 292 104 374 110 C450 116 492 178 484 258 C478 300 460 338 442 368 C434 388 434 412 422 436 C404 466 374 480 368 512 C432 554 494 644 525 800 Z" fill="#091319"/>
+  <path d="M214 258 C222 158 292 104 374 110" stroke="#EEF4F6" stroke-opacity="0.65" stroke-width="2.5" fill="none"/>
+  <path d="M306 108 C302 146 306 206 316 246" stroke="#D6E0E2" stroke-width="20" stroke-linecap="round"/>
+  <ellipse cx="328" cy="336" rx="46" ry="78" transform="rotate(-5 328 336)" fill="#1D2A32" stroke="#EEF4F6" stroke-opacity="0.8" stroke-width="2"/>
+  <circle cx="320" cy="260" r="8" fill="#B9785B"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" fill="none">
+  <defs>
+    <linearGradient id="sil-stroke" x1="250" y1="130" x2="950" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D6E0E2" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#765A80" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A2B2B6" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <!-- Headband architectural outline -->
+  <path d="M278 468 C272 222 410 132 600 132 C790 132 928 222 922 468" stroke="url(#sil-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M322 430 C328 238 446 168 600 168 C754 168 872 238 878 430" stroke="#A2B2B6" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Left & Right stems + yokes -->
+  <rect x="261" y="458" width="24" height="92" rx="12" stroke="url(#sil-stroke)" stroke-width="1.5"/>
+  <circle cx="273" cy="528" r="14" stroke="#B9785B" stroke-opacity="0.65" stroke-width="1.5"/>
+  <path d="M273 540 C248 588 238 668 250 744" stroke="url(#sil-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="915" y="458" width="24" height="92" rx="12" stroke="url(#sil-stroke)" stroke-width="1.5"/>
+  <circle cx="927" cy="528" r="14" stroke="#B9785B" stroke-opacity="0.65" stroke-width="1.5"/>
+  <path d="M927 540 C952 588 962 668 950 744" stroke="url(#sil-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Left & Right Ear Cups -->
+  <ellipse cx="408" cy="744" rx="78" ry="184" transform="rotate(-7 408 744)" stroke="#A2B2B6" stroke-opacity="0.3" stroke-width="1.5"/>
+  <ellipse cx="338" cy="744" rx="92" ry="178" transform="rotate(-7 338 744)" stroke="url(#sil-stroke)" stroke-width="2"/>
+  <ellipse cx="330" cy="744" rx="64" ry="134" transform="rotate(-7 330 744)" stroke="#765A80" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <ellipse cx="792" cy="744" rx="78" ry="184" transform="rotate(7 792 744)" stroke="#A2B2B6" stroke-opacity="0.3" stroke-width="1.5"/>
+  <ellipse cx="862" cy="744" rx="92" ry="178" transform="rotate(7 862 744)" stroke="url(#sil-stroke)" stroke-width="2"/>
+  <ellipse cx="870" cy="744" rx="64" ry="134" transform="rotate(7 870 744)" stroke="#765A80" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 4"/>
+</svg>

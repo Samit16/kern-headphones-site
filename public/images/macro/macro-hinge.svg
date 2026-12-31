@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="mh-metal" x1="400" y1="80" x2="800" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76858E"/>
+      <stop offset="45%" stop-color="#343E46"/>
+      <stop offset="100%" stop-color="#192025"/>
+    </linearGradient>
+  </defs>
+  <rect x="530" y="60" width="140" height="360" rx="70" fill="url(#mh-metal)" stroke="#8597A1" stroke-width="2"/>
+  <circle cx="600" cy="410" r="88" fill="#1F272D" stroke="#8597A1" stroke-width="3"/>
+  <circle cx="600" cy="410" r="52" fill="#151B1F" stroke="#53626C" stroke-width="1.5"/>
+  <circle cx="600" cy="410" r="18" fill="#B9785B" opacity="0.9"/>
+  <path d="M600 498 C525 600 495 720 510 860" stroke="url(#mh-metal)" stroke-width="48" stroke-linecap="round"/>
+  <path d="M600 498 C675 585 715 670 735 760" stroke="url(#mh-metal)" stroke-width="36" stroke-linecap="round"/>
+</svg>

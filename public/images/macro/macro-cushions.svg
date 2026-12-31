@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="mc-leather" x1="250" y1="120" x2="950" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#353E45"/>
+      <stop offset="45%" stop-color="#1B2126"/>
+      <stop offset="85%" stop-color="#111519"/>
+      <stop offset="100%" stop-color="#283037"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="600" cy="450" rx="340" ry="390" fill="url(#mc-leather)" stroke="#48555F" stroke-width="3"/>
+  <ellipse cx="600" cy="450" rx="220" ry="270" fill="#0B0F12" stroke="#283138" stroke-width="2"/>
+  <ellipse cx="600" cy="450" rx="185" ry="230" fill="#080B0D"/>
+  <path d="M350 220 C275 360 275 540 350 680" stroke="#A2B2B6" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+</svg>

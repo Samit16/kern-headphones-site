@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="mf-band" x1="100" y1="200" x2="1100" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A5862"/>
+      <stop offset="42%" stop-color="#768690"/>
+      <stop offset="75%" stop-color="#29323A"/>
+      <stop offset="100%" stop-color="#1A2127"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 780 C160 280 420 140 1140 190" stroke="url(#mf-band)" stroke-width="116" stroke-linecap="round"/>
+  <path d="M80 780 C160 280 420 140 1140 190" stroke="#D6E0E2" stroke-opacity="0.3" stroke-width="2.5" fill="none"/>
+  <path d="M195 790 C265 365 480 245 1130 288" stroke="#141A1F" stroke-width="58" stroke-linecap="round"/>
+  <line x1="210" y1="120" x2="210" y2="210" stroke="#B9785B" stroke-opacity="0.35" stroke-width="1"/>
+</svg>

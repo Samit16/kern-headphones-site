@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <linearGradient id="fa-arch" x1="150" y1="550" x2="1450" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091217"/>
+      <stop offset="30%" stop-color="#4A5A64"/>
+      <stop offset="50%" stop-color="#EEF4F6" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#3A4952"/>
+      <stop offset="100%" stop-color="#060E12"/>
+    </linearGradient>
+    <radialGradient id="fa-glow" cx="50%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#244653" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#060E12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#fa-glow)"/>
+  <!-- Extreme macro curved headband silhouette grazing bottom edge -->
+  <path d="M80 620 C220 120 1380 120 1520 620" stroke="#111A20" stroke-width="136" stroke-linecap="round"/>
+  <path d="M80 620 C220 120 1380 120 1520 620" stroke="url(#fa-arch)" stroke-width="4" fill="none"/>
+  <path d="M210 620 C330 225 1270 225 1390 620" stroke="#080E12" stroke-width="64" stroke-linecap="round"/>
+</svg>
