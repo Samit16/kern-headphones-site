@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Sporting Grotesque";
+  src: url("/fonts/SportingGrotesque-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Apfel Grotezk";
+  src: url("/fonts/ApfelGrotezk-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Apfel Grotezk Brukt";
+  src: url("/fonts/ApfelGrotezk-Satt.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Necto Mono";
+  src: url("/fonts/NectoMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Unified Architectural Grid Rails */
   --page-max: 1480px;
@@ -57,9 +89,11 @@
   --color-haze: #a2b2b6;
   --color-steel: #687c83;
 
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Sporting Grotesque", sans-serif;
+  --font-body: "Apfel Grotezk", sans-serif;
+  --font-sans: "Apfel Grotezk", sans-serif;
+  --font-brukt: "Apfel Grotezk Brukt", sans-serif;
+  --font-mono: "Necto Mono", monospace;
 }
 
 html {
@@ -67,6 +101,9 @@ html {
   color: var(--kern-ice-white);
   scroll-behavior: auto;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
 }
 
 html.lenis,
@@ -89,18 +126,39 @@ html.lenis body {
 body {
   background-color: var(--kern-void-slate);
   color: var(--kern-ice-white);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-brukt {
+  font-family: var(--font-brukt);
+  letter-spacing: -0.01em;
+}
+
 .font-mono-tech {
   font-family: var(--font-mono);
+  font-feature-settings: "case" 1;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+}
+
+.font-mono,
+.kern-mono-tag {
+  font-family: var(--font-mono);
+  font-feature-settings: "case" 1;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
 }
 
 /* Shared architectural rail container */

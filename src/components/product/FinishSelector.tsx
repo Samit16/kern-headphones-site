@@ -86,7 +86,7 @@ export function FinishSelector({
                 />
               </span>
               <span className="min-w-0">
-                <span className="block font-display font-semibold text-[15px] md:text-[16px]">
+                <span className="block font-brukt text-[18px] md:text-[20px] tracking-[-0.01em]">
                   {finish.name}
                 </span>
                 <span className="mt-1 block font-mono-tech text-[10px] tracking-[0.08em] text-[#8DA2A8]">

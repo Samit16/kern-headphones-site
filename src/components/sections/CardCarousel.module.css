@@ -73,6 +73,7 @@
   line-height: 1;
   overflow-wrap: break-word;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .navigation {
@@ -313,7 +314,7 @@
   border-radius: var(--card-inner, 6px);
   background: var(--kern-s3-tag-dark);
   color: var(--kern-s3-ice);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.2;
 }
@@ -358,7 +359,7 @@
 
 .cardTitle {
   color: var(--kern-s3-ice);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 600;
   letter-spacing: 0.015em;
@@ -543,7 +544,7 @@
 .lightboxHeader h3 {
   margin: 0;
   color: var(--kern-s3-ice);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.3;
@@ -655,7 +656,7 @@
   }
 
   .heading {
-    font-size: clamp(1.7rem, 7vw, 2rem);
+    font-size: 2rem;
   }
 
   .navigation {

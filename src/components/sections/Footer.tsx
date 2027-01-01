@@ -208,7 +208,7 @@ export function Footer() {
       {/* BAND 2: Divider and meta strip */}
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16">
         <div className="border-t border-[#DCEEF0]/14 py-4 md:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="text-[11.5px] md:text-[12px] tracking-[0.04em] uppercase text-[#92A8AE]/85">
+          <p className="font-mono-tech text-[11.5px] md:text-[12px] tracking-[0.14em] uppercase text-[#92A8AE]/85">
             © 2026 KERN AUDIO SYSTEMS.
           </p>
 

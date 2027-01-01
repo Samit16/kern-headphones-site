@@ -157,7 +157,7 @@ export function Navbar() {
           href="#hero"
           className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6] rounded-md py-1"
         >
-          <span className="font-display font-black text-[15px] tracking-[0.08em] uppercase text-[#EFF5F6]">
+          <span className="font-sans font-normal text-[15px] tracking-[0.04em] uppercase text-[#EFF5F6]">
             KERN
           </span>
           <span className="hidden sm:inline font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8]">

@@ -110,6 +110,14 @@ export const ASSET_MANIFEST: Record<string, AssetSlot> = {
     recommendedSize: "Original source resolution",
     lightingNote: "Obsidian Slate earcup grille and hinge close-up.",
   },
+  headphoneExploded: {
+    id: "headphoneExploded",
+    currentSrc: "/images/headphone_explode_mockup.png",
+    targetFilename: "/images/headphone_explode_mockup.png",
+    aspectRatio: "1410:1057",
+    recommendedSize: "1410×1057",
+    lightingNote: "Horizontal exploded Obsidian Slate earcup assembly.",
+  },
   finishSilver: {
     id: "finishSilver",
     currentSrc: "/images/headphone_anodized_silver_mockup.png",
