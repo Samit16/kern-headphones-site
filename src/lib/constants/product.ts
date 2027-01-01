@@ -6,16 +6,19 @@ export interface ProductFinish {
   id: FinishId;
   name: string;
   shortCode: string;
+  metaCode: string;
   code: string;
   alloy: string;
   coating: string;
   weightDelta: string;
   description: string;
+  finishValue: string;
+  materialSubtitle: string;
   swatchHex: string;
   swatchRimHex: string;
   softboxGlow: string;
   image: string;
-  macroThumb: string;
+  viewerScale: number;
   alt: string;
 }
 
@@ -30,12 +33,14 @@ export interface SwissMetric {
 
 export interface ShowcaseCardItem {
   id: string;
-  index: string;
   title: string;
-  subtitle: string;
   pill: string;
+  caption: string;
   image: string;
   alt: string;
+  stage: "slate" | "teal" | "pine" | "silver" | "navy";
+  cropScale?: number;
+  focalPoint?: readonly [number, number];
 }
 
 export interface SpecMatrixRow {
@@ -47,190 +52,180 @@ export const PRODUCT_ASSETS = {
   heroThreeQuarter: ASSET_MANIFEST.hero.currentSrc,
   macroChassisRim: ASSET_MANIFEST.chassisMacro.currentSrc,
   macroWeave: ASSET_MANIFEST.bentoWeave.currentSrc,
-  finaleArch: ASSET_MANIFEST.closingArc.currentSrc,
 } as const;
 
 export const NAV_LINKS = [
-  { label: "ACOUSTICS", href: "#editorial-stats", chapterId: "editorial-stats" },
-  { label: "ARCHIVE", href: "#carousel", chapterId: "carousel" },
-  { label: "FINISH", href: "#expression", chapterId: "expression" },
-  { label: "SPECS", href: "#bento-specs", chapterId: "bento-specs" },
+  { label: "ACOUSTICS", href: "#acoustics", chapterId: "acoustics" },
+  { label: "ARCHIVE", href: "#archive", chapterId: "archive" },
+  { label: "FINISH", href: "#configurator", chapterId: "configurator" },
+  { label: "SPECS", href: "#specs", chapterId: "specs" },
 ] as const;
 
-/* Unique Section 2 metrics — zero overlap with Section 5 Bento hero figures */
+/* Supplied SYS_01 engineering targets for the Section 2 readout. */
 export const SWISS_INDEX_METRICS: SwissMetric[] = [
   {
     id: "driver",
     numeral: "40",
-    unit: "MM",
-    pillar: "ACOUSTICS",
-    detail: "Beryllium-coated dynamic transducer",
-    isPlaceholder: true,
+    unit: "mm",
+    pillar: "DRIVER",
+    detail: "Beryllium-coated dynamic driver",
   },
   {
     id: "mass",
     numeral: "265",
-    unit: "G",
+    unit: "g",
     pillar: "CHASSIS",
-    detail: "CNC-milled 6061-T6 aluminium frame",
-    isPlaceholder: true,
+    detail: "Milled alloy chassis weight",
   },
   {
     id: "anc",
-    numeral: "−45",
-    unit: "DB",
-    pillar: "ISOLATION",
-    detail: "Six-mic hybrid adaptive cancellation",
-    isPlaceholder: true,
+    numeral: "-45",
+    unit: "dB",
+    pillar: "ANC",
+    detail: "Hybrid active noise reduction",
   },
   {
     id: "dac",
     numeral: "192",
-    unit: "KHZ",
-    pillar: "SIGNAL",
-    detail: "24-bit lossless internal USB-C DAC",
-    isPlaceholder: true,
+    unit: "kHz",
+    pillar: "WIRED USB-C",
+    detail: "24-bit wired USB-C audio",
   },
 ];
 
-/* 7 distinct vertical portrait cards for symmetrical MUSE carousel */
+/* Five SYS_01 finishes and hardware details for the product archive. */
 export const SHOWCASE_CARDS: ShowcaseCardItem[] = [
   {
-    id: "mastering",
-    index: "01 / 07",
-    title: "MASTERING",
-    subtitle: "CONTROL ROOM B · REFERENCE",
-    pill: "STUDIO · -45DB",
-    image: ASSET_MANIFEST.carousel01.currentSrc,
-    alt: "Sound engineer wearing KERN 01 in a rim-lit mastering room",
+    id: "obsidian-slate",
+    title: "OBSIDIAN SLATE",
+    pill: "Slate",
+    caption: "Slate anodized finish over milled aluminum",
+    image: ASSET_MANIFEST.finishObsidian.currentSrc,
+    alt: "KERN SYS_01 in Obsidian Slate, three-quarter studio render",
+    stage: "slate",
   },
   {
-    id: "transit",
-    index: "02 / 07",
-    title: "TRANSIT",
-    subtitle: "NIGHT RAIL · ADAPTIVE ANC",
-    pill: "TRANSIT · ANC",
-    image: ASSET_MANIFEST.carousel02.currentSrc,
-    alt: "Commuter wearing KERN 01 framed by architectural transit light",
+    id: "acoustic-grille",
+    title: "ACOUSTIC GRILLE",
+    pill: "Detail",
+    caption: "Perforated outer shell and recessed mic ports",
+    image: ASSET_MANIFEST.finishObsidian.currentSrc,
+    alt: "Close detail of the SYS_01 Obsidian Slate earcup grille and side ports",
+    stage: "teal",
+    cropScale: 2.3,
+    focalPoint: [0.64, 0.52],
   },
   {
-    id: "night-studio",
-    index: "03 / 07",
-    title: "NIGHT STUDIO",
-    subtitle: "CONCRETE DESK · LOSSLESS",
-    pill: "WIRED · 0.02MS",
-    image: ASSET_MANIFEST.carousel03.currentSrc,
-    alt: "KERN 01 resting beside analog console faders in studio spotlight",
+    id: "pine-titanium",
+    title: "PINE TITANIUM",
+    pill: "Pine",
+    caption: "Muted pine-slate metallic finish",
+    image: ASSET_MANIFEST.finishPine.currentSrc,
+    alt: "KERN SYS_01 in Pine Titanium, three-quarter studio render",
+    stage: "pine",
   },
   {
-    id: "deep-focus",
-    index: "04 / 07",
-    title: "DEEP FOCUS",
-    subtitle: "ATELIER · ZERO BLEED",
-    pill: "ENDURANCE · 48H",
-    image: ASSET_MANIFEST.carousel04.currentSrc,
-    alt: "Editorial listener scene in a sunlit architectural interior",
+    id: "anodized-silver",
+    title: "ANODIZED SILVER",
+    pill: "Silver",
+    caption: "Anodized Silver satin aluminum finish",
+    image: ASSET_MANIFEST.finishSilver.currentSrc,
+    alt: "KERN SYS_01 in Anodized Silver, three-quarter studio render",
+    stage: "silver",
   },
   {
-    id: "reference",
-    index: "05 / 07",
-    title: "REFERENCE",
-    subtitle: "6061-T6 · DAMPED DETENT",
-    pill: "CHASSIS · CNC",
-    image: ASSET_MANIFEST.carousel05.currentSrc,
-    alt: "High-contrast macro of brushed aluminium yoke and copper pivot",
-  },
-  {
-    id: "silence",
-    index: "06 / 07",
-    title: "SILENCE",
-    subtitle: "SESSION 04 · CLOSED SEAL",
-    pill: "ISOLATION · SEAL",
-    image: ASSET_MANIFEST.carousel06.currentSrc,
-    alt: "Vocalist wearing KERN 01 in front of a studio condenser mic",
-  },
-  {
-    id: "field-work",
-    index: "07 / 07",
-    title: "FIELD WORK",
-    subtitle: "BRAIDED OFC · HARD CASE",
-    pill: "RIG · PORTABLE",
-    image: ASSET_MANIFEST.carousel07.currentSrc,
-    alt: "Tactile molded carry shell and coiled braided audio cable",
+    id: "yoke-hinge",
+    title: "YOKE & HINGE",
+    pill: "Assembly",
+    caption: "Machined pivot assembly beside the cushion seam",
+    image: ASSET_MANIFEST.finishSilver.currentSrc,
+    alt: "Close detail of the SYS_01 Anodized Silver yoke pivot and cushion seam",
+    stage: "navy",
+    cropScale: 2.25,
+    focalPoint: [0.54, 0.62],
   },
 ];
 
 export const PRODUCT_FINISHES: ProductFinish[] = [
   {
     id: "obsidian",
-    name: "OBSIDIAN SLATE",
-    shortCode: "OBS_SL",
-    code: "KERN_01 // OBS_SL",
-    alloy: "6061-T6 Bead-Blasted Al",
-    coating: "Type-III Hard Anodize",
-    weightDelta: "265G BASE",
+    name: "Obsidian Slate",
+    shortCode: "SLATE",
+    metaCode: "SLATE · TYPE III HARDCOAT",
     description:
-      "Deep slate anodization engineered for minimal glare and scratch-resistant studio duty.",
-    swatchHex: "#1A2329",
-    swatchRimHex: "#687C83",
-    softboxGlow: "rgba(36, 70, 83, 0.6)",
+      "Dark bead-blasted aluminum paired with matte black lambskin cushions for a low-reflectance studio finish.",
+    finishValue: "Anodized aluminum (slate)",
+    materialSubtitle: "Anodized aluminum · Matte black leather",
+    code: "KERN SYS_01 // OBS_SL",
+    alloy: "Anodized aluminum",
+    coating: "Matte black leather",
+    weightDelta: "265 G · PROVISIONAL",
+    swatchHex: "#2C353A",
+    swatchRimHex: "#192024",
+    softboxGlow: "rgba(37, 53, 58, 0.6)",
     image: ASSET_MANIFEST.finishObsidian.currentSrc,
-    macroThumb: ASSET_MANIFEST.chassisMacro.currentSrc,
-    alt: "KERN 01 in Obsidian Slate studio finish",
+    viewerScale: 1,
+    alt: "KERN SYS_01 headphones in Obsidian Slate three-quarter studio view",
   },
   {
     id: "silver",
-    name: "ANODIZED SILVER",
-    shortCode: "AN_SLV",
-    code: "KERN_01 // AN_SLV",
-    alloy: "Brushed Titanium Yoke",
-    coating: "Micro-Bead Passivation",
-    weightDelta: "262G (-3G)",
+    name: "Anodized Silver",
+    shortCode: "SILVER",
+    metaCode: "SILVER · BEAD-BLASTED ALLOY",
     description:
-      "Raw metallic finish with directional brushing, ice-silver highlights, and copper-indexed pivots.",
-    swatchHex: "#9BA7AC",
-    swatchRimHex: "#EEF4F6",
-    softboxGlow: "rgba(162, 178, 182, 0.38)",
+      "Unpigmented natural aluminum housing with a crisp satin grain that catches edge lighting across the chamfered bezel.",
+    finishValue: "Anodized aluminum (natural silver)",
+    materialSubtitle: "Anodized aluminum · Matte black leather",
+    code: "KERN SYS_01 // AN_SLV",
+    alloy: "Anodized aluminum",
+    coating: "Matte black leather",
+    weightDelta: "265 G · PROVISIONAL",
+    swatchHex: "#C8D3D6",
+    swatchRimHex: "#9AA8AD",
+    softboxGlow: "rgba(52, 65, 71, 0.6)",
     image: ASSET_MANIFEST.finishSilver.currentSrc,
-    macroThumb: "/images/macro/macro-mesh.svg",
-    alt: "KERN 01 in Anodized Silver studio finish",
+    viewerScale: 1,
+    alt: "KERN SYS_01 headphones in Anodized Silver three-quarter studio view",
   },
   {
     id: "pine",
-    name: "PINE TITANIUM",
-    shortCode: "PN_TI",
-    code: "KERN_01 // PN_TI",
-    alloy: "PVD Forest Alloy Shell",
-    coating: "Satin Ceramic-Polymer",
-    weightDelta: "268G (+3G)",
+    name: "Pine Titanium",
+    shortCode: "PINE",
+    metaCode: "PINE · PVD TITANIUM COAT",
     description:
-      "Muted pine-green mineral PVD finish paired with cool mist woven acoustic mesh.",
-    swatchHex: "#29483F",
-    swatchRimHex: "#657C75",
-    softboxGlow: "rgba(69, 102, 93, 0.52)",
+      "Dark desaturated pine-slate metallic coating tuned to match the structural palette without gloss or saturation shift.",
+    finishValue: "PVD-coated titanium finish",
+    materialSubtitle: "PVD-coated titanium · Matte black leather",
+    code: "KERN SYS_01 // PN_TI",
+    alloy: "PVD-coated titanium",
+    coating: "Matte black leather",
+    weightDelta: "265 G · PROVISIONAL",
+    swatchHex: "#2F423C",
+    swatchRimHex: "#1C2A26",
+    softboxGlow: "rgba(38, 56, 51, 0.6)",
     image: ASSET_MANIFEST.finishPine.currentSrc,
-    macroThumb: ASSET_MANIFEST.bentoWeave.currentSrc,
-    alt: "KERN 01 in Pine Titanium studio finish",
+    viewerScale: 1.55,
+    alt: "KERN SYS_01 headphones in Pine Titanium three-quarter studio view",
   },
 ];
 
 /* 2-column Precision Specs Matrix (8 clean readable rows) */
 export const PRECISION_SPECS: SpecMatrixRow[] = [
-  { label: "IMPEDANCE", value: "32 Ω PASSIVE" },
-  { label: "THD", value: "< 0.08% @ 1KHZ" },
-  { label: "SENSITIVITY", value: "108 DB / MW" },
-  { label: "CODEC", value: "LDAC / APTX LOSSLESS" },
-  { label: "DRIVERS", value: "40MM BERYLLIUM-COATED" },
-  { label: "FRAME", value: "CNC 6061-T6 AL" },
-  { label: "WEIGHT", value: "265G BALANCED" },
-  { label: "CHARGING", value: "USB-C PD · 15M = 6H" },
+  { label: "FREQUENCY RESPONSE", value: "20 HZ–40 KHZ · WIRED" },
+  { label: "ACTIVE NOISE CANCELLATION", value: "UP TO 45 DB · HYBRID ANC" },
+  { label: "BATTERY LIFE", value: "UP TO 48 HOURS · ANC OFF/STANDARD" },
+  { label: "DIGITAL AUDIO", value: "192 KHZ / 24-BIT · WIRED USB-C" },
+  { label: "DRIVER", value: "40 MM BERYLLIUM-COATED DYNAMIC" },
+  { label: "CHASSIS", value: "265 G · MILLED ALLOY" },
+  { label: "ANALOG BYPASS", value: "3.5 MM WIRED" },
+  { label: "REFERENCE TUNING", value: "STEREO" },
 ];
 
 export const TRUST_STRIP_ITEMS = [
-  "Modular Magnetic Cushions",
-  "3-Year Hardware Warranty",
-  "Studio Calibration Certificate",
-  "Molded Flight Hard Case",
+  "Closed-back acoustic housing",
+  "Hybrid active noise cancellation",
+  "Wired USB-C digital audio",
+  "Analog 3.5 mm bypass",
 ] as const;
 
 export const FOOTER_COLUMNS = [

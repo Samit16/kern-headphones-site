@@ -1,6 +1,6 @@
 /**
- * Centralized KERN 01 media manifest.
- * Swap `currentSrc` for your final studio renders/photography when ready —
+ * Centralized KERN SYS_01 media manifest.
+ * Swap `currentSrc` for your final studio renders/photography when ready:
  * every slot preserves its exact aspect ratio and crop across breakpoints.
  */
 
@@ -36,7 +36,7 @@ export const ASSET_MANIFEST: Record<string, AssetSlot> = {
     targetFilename: "/assets/chassis-macro.jpg",
     aspectRatio: "5:4",
     recommendedSize: "1600×1280",
-    lightingNote: "Extreme side-lit macro of anodized 6061-T6 yoke, hinge bevel, and copper pivot.",
+    lightingNote: "Extreme side-lit macro of milled aluminum chassis, hinge bevel, and copper pivot.",
   },
   carousel01: {
     id: "carousel01",
@@ -44,7 +44,7 @@ export const ASSET_MANIFEST: Record<string, AssetSlot> = {
     targetFilename: "/assets/carousel-01.jpg",
     aspectRatio: "3:4",
     recommendedSize: "1080×1440",
-    lightingNote: "Mastering engineer portrait wearing KERN 01, slate/teal key light.",
+    lightingNote: "Mastering engineer portrait wearing KERN SYS_01, slate/teal key light.",
   },
   carousel02: {
     id: "carousel02",
@@ -68,7 +68,7 @@ export const ASSET_MANIFEST: Record<string, AssetSlot> = {
     targetFilename: "/assets/carousel-04.jpg",
     aspectRatio: "3:4",
     recommendedSize: "1080×1440",
-    lightingNote: "Center peak card — sunlit pine/eucalyptus architectural space.",
+    lightingNote: "Center peak card: sunlit pine/eucalyptus architectural space.",
   },
   carousel05: {
     id: "carousel05",
@@ -96,27 +96,35 @@ export const ASSET_MANIFEST: Record<string, AssetSlot> = {
   },
   finishObsidian: {
     id: "finishObsidian",
-    currentSrc: "/images/product/kern-01-graphite.svg",
-    targetFilename: "/assets/finish-obsidian.png",
-    aspectRatio: "1:1 (transparent PNG)",
-    recommendedSize: "1400×1400",
-    lightingNote: "Studio softbox top-down gradient on dark bead-blasted slate finish.",
+    currentSrc: "/images/hero_headphone_mockup.png",
+    targetFilename: "/images/hero_headphone_mockup.png",
+    aspectRatio: "1317:1194 (transparent PNG)",
+    recommendedSize: "1317×1194",
+    lightingNote: "Isolated three-quarter Obsidian Slate headphone render.",
+  },
+  headphoneCloseup: {
+    id: "headphoneCloseup",
+    currentSrc: "/images/headphone_closeup_mockup.png",
+    targetFilename: "/images/headphone_closeup_mockup.png",
+    aspectRatio: "Close-up studio render",
+    recommendedSize: "Original source resolution",
+    lightingNote: "Obsidian Slate earcup grille and hinge close-up.",
   },
   finishSilver: {
     id: "finishSilver",
-    currentSrc: "/images/product/kern-01-titanium.svg",
-    targetFilename: "/assets/finish-silver.png",
-    aspectRatio: "1:1 (transparent PNG)",
-    recommendedSize: "1400×1400",
-    lightingNote: "Crisp silver metallic highlights, natural brushed titanium yoke.",
+    currentSrc: "/images/headphone_anodized_silver_mockup.png",
+    targetFilename: "/images/headphone_anodized_silver_mockup.png",
+    aspectRatio: "1342:1172 (transparent PNG)",
+    recommendedSize: "1342×1172",
+    lightingNote: "Isolated three-quarter Anodized Silver headphone render.",
   },
   finishPine: {
     id: "finishPine",
-    currentSrc: "/images/product/kern-01-porcelain.svg",
-    targetFilename: "/assets/finish-pine.png",
-    aspectRatio: "1:1 (transparent PNG)",
-    recommendedSize: "1400×1400",
-    lightingNote: "Diffused softbox light on muted pine-tinted mineral surface.",
+    currentSrc: "/images/headphone_titanium_pine_mockup.png",
+    targetFilename: "/images/headphone_titanium_pine_mockup.png",
+    aspectRatio: "1672:941 (transparent PNG)",
+    recommendedSize: "1672×941",
+    lightingNote: "Isolated three-quarter Pine Titanium headphone render.",
   },
   bentoWeave: {
     id: "bentoWeave",
@@ -125,14 +133,6 @@ export const ASSET_MANIFEST: Record<string, AssetSlot> = {
     aspectRatio: "4:3",
     recommendedSize: "1200×900",
     lightingNote: "Hydrophobic micro-woven acoustic textile macro with crisp grain.",
-  },
-  closingArc: {
-    id: "closingArc",
-    currentSrc: "/images/finale/kern-01-headband-arch.svg",
-    targetFilename: "/assets/closing-arc.png",
-    aspectRatio: "16:6",
-    recommendedSize: "2400×900",
-    lightingNote: "Extreme macro curved spring-steel headband arch silhouette grazing bottom edge.",
   },
   footerDunes: {
     id: "footerDunes",

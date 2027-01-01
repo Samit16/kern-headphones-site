@@ -4,13 +4,21 @@
   /* Unified Architectural Grid Rails */
   --page-max: 1480px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --radius-outer: 16px;
+  --pad: 16px;
+  --radius-inner: max(0px, calc(var(--radius-outer) - var(--pad)));
+  --border-hairline: rgba(239, 245, 246, 0.09);
+  --border-elevated: rgba(239, 245, 246, 0.18);
+  --border-light: rgba(6, 14, 18, 0.12);
+  --motion-short: 220ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Tier 1 — Deep Anchor Canvas (~3-5% lightness, locked hue family) */
+  /* Tier 1: Deep Anchor Canvas */
   --kern-void-slate: #060e12;
   --kern-void-teal: #071419;
   --kern-void-pine: #091713;
 
-  /* Tier 2 — Elevated Panel Surfaces (+4-6% lightness) */
+  /* Tier 2: Elevated Panel Surfaces */
   --kern-panel-surface: #0c1f26;
   --kern-petrol-depth: #102f38;
   --kern-midnight-blue: #172b48;
@@ -22,9 +30,8 @@
   /* Controlled Accents */
   --kern-burnished-copper: #b9785b;
   --kern-muted-rose: #c16c72;
-  --kern-dusty-violet: #765a80;
 
-  /* Tier 4 — High-Contrast Cool Off-White / Ice-Silver */
+  /* Tier 4: High-Contrast Cool Off-White / Ice-Silver */
   --kern-ice-white: #eef4f6;
   --kern-cool-mist: #d6e0e2;
   --kern-silver-haze: #a2b2b6;
@@ -115,20 +122,27 @@ body {
   text-transform: uppercase;
 }
 
-/* Tier 3 — Palette-locked frosted glass UI surface */
-.kern-glass {
-  background: rgba(6, 14, 18, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(238, 244, 246, 0.16);
-  box-shadow: inset 0 1px 0 rgba(238, 244, 246, 0.14);
+.kern-dynamic-viewport {
+  height: 100vh;
+  height: 100dvh;
 }
 
-/* Tier 2 — Elevated dark sheen card with cursor spotlight */
+.kern-light-ink {
+  mix-blend-mode: multiply;
+}
+
+/* Flat, alpha-bordered surface */
+.kern-glass {
+  background: rgba(6, 14, 18, 0.72);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(238, 244, 246, 0.10);
+}
+
+/* Tier 2: Elevated dark sheen card with cursor spotlight */
 .kern-sheen-card {
   position: relative;
   background: linear-gradient(
-    155deg,
+    155deg in oklch,
     rgba(16, 47, 56, 0.62) 0%,
     rgba(8, 19, 24, 0.9) 100%
   );
@@ -142,7 +156,7 @@ body {
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(
-    135deg,
+    135deg in oklch,
     rgba(238, 244, 246, 0.3) 0%,
     rgba(162, 178, 182, 0.12) 45%,
     rgba(238, 244, 246, 0.04) 100%
@@ -161,7 +175,7 @@ body {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    in oklch circle 420px at var(--spot-x, 50%) var(--spot-y, 50%),
     rgba(238, 244, 246, 0.08),
     transparent 65%
   );
@@ -174,9 +188,9 @@ body {
   opacity: 1;
 }
 
-/* Tier 4 — Strategic Inverted Light Accent Surface (locked palette only) */
+/* Tier 4: Strategic inverted light accent surface */
 .kern-surface-inverted {
-  background: linear-gradient(155deg, #eef4f6 0%, #d6e0e2 100%);
+  background: linear-gradient(155deg in oklch, #eef4f6 0%, #d6e0e2 100%);
   color: #060e12;
   border: 1px solid rgba(238, 244, 246, 0.9);
   box-shadow: 0 24px 64px rgba(2, 6, 8, 0.45);
@@ -212,7 +226,21 @@ body {
 }
 
 .kern-float-bubbles {
-  animation: kern-float-y-reverse 7.2s ease-in-out infinite;
+  animation: kern-float-y-reverse 7.5s ease-in-out infinite reverse;
+}
+
+[data-hero-stage] {
+  background:
+    radial-gradient(ellipse 56% 52% at 54% 48%, rgba(110, 155, 168, 0.13) 0%, transparent 70%),
+    linear-gradient(180deg, #09181D 0%, #071417 55%, #050E11 100%);
+}
+
+@supports (background: linear-gradient(180deg in oklch, #09181D, #050E11)) {
+  [data-hero-stage] {
+    background:
+      radial-gradient(ellipse 56% 52% at 54% 48% in oklch, rgba(110, 155, 168, 0.13) 0%, transparent 70%),
+      linear-gradient(180deg in oklch, oklch(0.18 0.025 212) 0%, oklch(0.14 0.02 215) 55%, oklch(0.11 0.018 215) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

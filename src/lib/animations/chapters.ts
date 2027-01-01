@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export function initChapterAnimations(isDesktop: boolean) {
-  // Section 2 — Editorial + Bare Swiss Index
+  // Editorial and bare Swiss index
   const editorial = document.querySelector<HTMLElement>(
     "[data-chapter='editorial-stats']"
   );
@@ -49,10 +49,10 @@ export function initChapterAnimations(isDesktop: boolean) {
     }
   }
 
-  // Note: Section 3 CardCarousel owns all card transforms via Framer Motion
+  // Note: CardCarousel owns all card transforms via Framer Motion
   // so GSAP intentionally does NOT mutate [data-carousel-card] nodes.
 
-  // Section 5 — Asymmetric Bento Grid
+  // Asymmetric specification grid
   const bento = document.querySelector<HTMLElement>(
     "[data-chapter='bento-specs']"
   );
@@ -78,29 +78,10 @@ export function initChapterAnimations(isDesktop: boolean) {
     }
   }
 
-  // Section 6 — Closing Manifesto & Headband Arch (zero clipPath slicing)
+  // Closing manifesto
   const finale = document.querySelector<HTMLElement>("[data-chapter='finale']");
   if (finale) {
-    const product = finale.querySelector("[data-finale-product]");
     const headline = finale.querySelector("[data-finale-headline]");
-
-    if (product) {
-      gsap.fromTo(
-        product,
-        { y: 20, opacity: 0.6 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: finale,
-            start: "top 92%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-    }
 
     if (headline) {
       gsap.fromTo(
@@ -121,7 +102,7 @@ export function initChapterAnimations(isDesktop: boolean) {
     }
   }
 
-  // Footer Band 3 — Monumental KERN wordmark slowly rises from behind the ribbed dunes
+  // Footer band 3: Monumental KERN wordmark rises behind the ribbed dunes
   const footer = document.querySelector<HTMLElement>("[data-chapter='footer']");
   if (footer) {
     const footerKern = footer.querySelector("[data-footer-kern]");

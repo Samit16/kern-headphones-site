@@ -1,33 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants/product";
 import { cn } from "@/lib/utils/cn";
+import { BlurredIconSwap } from "@/components/visuals/BlurredIconSwap";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeChapter, setActiveChapter] = useState<string>("editorial-stats");
+  const [navbarVisible, setNavbarVisible] = useState(true);
+  const [activeChapter, setActiveChapter] = useState<string>("acoustics");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const lastScrollY = useRef(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    lastScrollY.current = window.scrollY;
+
+    const updateScrollState = () => {
+      frame = 0;
       const y = window.scrollY;
       setScrolled(y > 24);
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight || 1;
-      setScrollProgress(Math.min(1, Math.max(0, y / max)));
+
+      const delta = y - lastScrollY.current;
+      const headerHasFocus = headerRef.current?.contains(document.activeElement);
+      if (mobileOpen || y <= 80 || headerHasFocus) {
+        setNavbarVisible(true);
+        lastScrollY.current = y;
+        return;
+      }
+
+      if (delta > 6) {
+        setNavbarVisible(false);
+        lastScrollY.current = y;
+      } else if (delta < -6) {
+        setNavbarVisible(true);
+        lastScrollY.current = y;
+      }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
-    const ids = NAV_LINKS.map((l) => l.chapterId);
-    const elements = ids
+    const aliasToSection: Record<string, string> = {
+      acoustics: "editorial-stats",
+      archive: "carousel",
+      configurator: "expression",
+      specs: "bento-specs",
+    };
+    const elements = Object.values(aliasToSection)
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
@@ -37,7 +74,10 @@ export function Navbar() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveChapter(entry.target.id);
+            const alias = Object.entries(aliasToSection).find(
+              ([, sectionId]) => sectionId === entry.target.id,
+            )?.[0];
+            if (alias) setActiveChapter(alias);
           }
         }
       },
@@ -48,11 +88,64 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const drawer = drawerRef.current;
+    const firstFocusable = drawer?.querySelector<HTMLElement>(
+      'a[href], button:not([disabled])',
+    );
+    firstFocusable?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !drawer) return;
+      const items = Array.from(
+        drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   return (
-    <header
+    <motion.header
+      ref={headerRef}
+      initial={false}
+      animate={{
+        y: prefersReducedMotion || navbarVisible ? 0 : "-100%",
+        opacity: navbarVisible ? 1 : 0,
+      }}
+      transition={{
+        duration: prefersReducedMotion ? 0.12 : navbarVisible ? 0.46 : 0.28,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      onFocusCapture={() => setNavbarVisible(true)}
+      style={{ pointerEvents: navbarVisible ? "auto" : "none" }}
       className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-[background-color,backdrop-filter] duration-300",
-        scrolled ? "bg-[#071417]/82 backdrop-blur-xl" : "bg-transparent"
+        "fixed top-0 inset-x-0 z-50 transition-[background-color] duration-300",
+        scrolled ? "bg-[#071417]/92" : "bg-transparent"
       )}
     >
       <nav
@@ -72,8 +165,11 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Center: Translucent glassmorphic pill container */}
-        <ul className="hidden lg:flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md px-2 py-1.5">
+        {/* Center: Flat navigation tray */}
+        <ul
+          className="hidden md:flex items-center gap-1 p-1 rounded-full bg-[#071417]/80 border border-[rgba(239,245,246,0.12)]"
+          style={{ borderColor: "oklch(0.95 0.01 210 / 0.12)" }}
+        >
           {NAV_LINKS.map((link) => {
             const isActive = activeChapter === link.chapterId;
             return (
@@ -81,7 +177,7 @@ export function Navbar() {
                 <a
                   href={link.href}
                   className={cn(
-                    "relative z-10 block font-mono-tech text-[11px] tracking-[0.12em] uppercase px-4 py-1.5 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]",
+                    "relative z-10 block font-mono-tech text-[11px] tracking-[0.12em] uppercase px-4 py-2 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]",
                     isActive
                       ? "text-[#EFF5F6]"
                       : "text-[#8DA2A8] hover:text-[#EFF5F6]"
@@ -91,7 +187,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-white/12 -z-10"
+                      className="absolute inset-0 rounded-full bg-[oklch(0.95_0.01_210/0.11)] -z-10"
                     />
                   )}
                   {link.label}
@@ -104,37 +200,30 @@ export function Navbar() {
         {/* Right: Solid ice-white pill CTA + mobile trigger */}
         <div className="flex items-center gap-3">
           <a
-            href="#expression"
+            href="#configurator"
             className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#EFF5F6] text-[#071417] font-mono-tech text-[11px] font-semibold tracking-[0.1em] uppercase px-5 py-2.5 hover:bg-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]"
           >
-            PRE-ORDER — $490
+            PRE-ORDER · $490
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden p-2.5 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-md text-[#EFF5F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]"
+            className="md:hidden p-2.5 rounded-lg bg-[#071417]/80 border border-[rgba(239,245,246,0.12)] text-[#EFF5F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]"
+            style={{ borderColor: "oklch(0.95 0.01 210 / 0.12)" }}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <BlurredIconSwap
+              active={mobileOpen}
+              activeIcon={<X className="w-5 h-5" strokeWidth={1.5} />}
+              inactiveIcon={<Menu className="w-5 h-5" strokeWidth={1.5} />}
+              className="w-5 h-5"
+            />
           </button>
         </div>
       </nav>
-
-      {/* Ultra-thin 1px scroll progress hairline anchored beneath header */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "w-full h-px bg-[#EFF5F6]/10 transition-opacity duration-300",
-          scrolled ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <div
-          className="h-full bg-[#EFF5F6]/70 origin-left will-change-transform"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-        />
-      </div>
 
       {/* Mobile drawer */}
       <AnimatePresence>
@@ -144,7 +233,11 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden bg-[#071417]/96 backdrop-blur-xl border-b border-white/10"
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            className="md:hidden fixed inset-x-0 top-[72px] bottom-0 min-h-[100vh] min-h-[100dvh] overflow-y-auto bg-[#071417] border-t border-b border-[rgba(239,245,246,0.12)]"
           >
             <div className="px-6 py-6 flex flex-col gap-2.5">
               {NAV_LINKS.map((link) => (
@@ -163,16 +256,16 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#expression"
+                href="#configurator"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-[#EFF5F6] text-[#071417] font-mono-tech min-h-[44px] px-6 text-[11px] font-semibold tracking-[0.1em] uppercase"
               >
-                PRE-ORDER — $490
+                PRE-ORDER · $490
               </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

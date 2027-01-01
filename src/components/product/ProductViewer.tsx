@@ -15,7 +15,7 @@ export function ProductViewer({ finish }: ProductViewerProps) {
       <motion.div
         aria-hidden="true"
         animate={{
-          background: `radial-gradient(ellipse 68% 58% at 50% 18%, ${finish.softboxGlow} 0%, rgba(16, 47, 56, 0.14) 58%, transparent 100%)`,
+          background: `radial-gradient(ellipse 68% 58% at 50% 18% in oklch, ${finish.softboxGlow} 0%, rgba(16, 47, 56, 0.14) 58%, transparent 100%)`,
         }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 pointer-events-none"
@@ -44,20 +44,21 @@ export function ProductViewer({ finish }: ProductViewerProps) {
             fill
             sizes="(max-width: 1024px) 88vw, 460px"
             className="object-contain select-none drop-shadow-[0_28px_56px_rgba(2,6,8,0.8)]"
+            style={{ transform: `scale(${finish.viewerScale})` }}
           />
         </motion.div>
       </AnimatePresence>
 
-      {/* Bottom corners: tactile swatch thumbnail pill (left) + minimal spec stamp (right) */}
+      {/* Bottom corners: finish thumbnail pill (left) + minimal spec stamp (right) */}
       <div className="absolute bottom-5 left-5 right-5 z-10 flex items-end justify-between gap-4">
         <div className="flex items-center gap-3 kern-glass rounded-xl p-2 pr-4">
-          <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-[#EEF4F6]/20 shrink-0">
+          <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-[#EEF4F6]/20 bg-[#071419]/70 shrink-0">
             <Image
-              src={finish.macroThumb}
-              alt={`${finish.name} surface macro`}
+              src={finish.image}
+              alt={finish.alt}
               fill
               sizes="48px"
-              className="object-cover"
+              className="object-contain p-1"
             />
           </div>
           <div>
@@ -71,7 +72,7 @@ export function ProductViewer({ finish }: ProductViewerProps) {
         </div>
 
         <span className="hidden sm:inline kern-glass kern-mono-tag text-[11px] text-[#D6E0E2]/85 px-3.5 py-2 rounded-full whitespace-nowrap">
-          ANODIZED 6061-T6 · {finish.weightDelta}
+          MILLED ALUMINUM · {finish.weightDelta}
         </span>
       </div>
     </div>

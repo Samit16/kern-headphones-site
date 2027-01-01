@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Check, Plus } from "lucide-react";
 import type { FinishId, ProductFinish } from "@/lib/constants/product";
 import { cn } from "@/lib/utils/cn";
+import { BlurredIconSwap } from "@/components/visuals/BlurredIconSwap";
+import styles from "./Configurator.module.css";
 
 interface FinishSelectorProps {
   finishes: ProductFinish[];
@@ -15,61 +17,89 @@ export function FinishSelector({
   activeId,
   onSelect,
 }: FinishSelectorProps) {
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | undefined;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        nextIndex = (index + 1) % finishes.length;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        nextIndex = (index - 1 + finishes.length) % finishes.length;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = finishes.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const nextFinish = finishes[nextIndex];
+    onSelect(nextFinish.id);
+    document.getElementById(`finish-${nextFinish.id}`)?.focus();
+  };
+
   return (
     <div
       role="radiogroup"
-      aria-label="Select KERN 01 finish"
-      className="flex flex-col divide-y divide-[#EEF4F6]/12 border-y border-[#EEF4F6]/12"
+      aria-label="Select KERN SYS_01 finish"
+      className="flex flex-col"
     >
-      {finishes.map((finish, idx) => {
+      {finishes.map((finish) => {
         const isActive = finish.id === activeId;
         return (
           <button
             key={finish.id}
+            id={`finish-${finish.id}`}
             type="button"
             role="radio"
             aria-checked={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => onSelect(finish.id)}
+            onKeyDown={(event) => handleKeyDown(event, finishes.indexOf(finish))}
             className={cn(
-              "relative flex items-center justify-between py-4 pl-5 pr-2 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]",
+              styles.row,
+              "flex w-full items-center justify-between gap-4 px-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]",
               isActive
-                ? "text-[#EEF4F6]"
-                : "text-[#D6E0E2]/65 hover:text-[#EEF4F6]"
+                ? "text-[#EFF5F6]"
+                : "text-[#CBD8DC] hover:text-[#EFF5F6]"
             )}
           >
-            {isActive && (
-              <motion.span
-                layoutId="finish-left-bar"
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                className="absolute left-0 top-3 bottom-3 w-[3px] rounded-full bg-[#EEF4F6]"
-              />
-            )}
-
-            <div className="flex items-center gap-3.5">
-              <span className="font-mono-tech text-[12px] tabular-nums text-[#A2B2B6]">
-                0{idx + 1}
+            <span className="flex min-w-0 items-center gap-3">
+              <span className={styles.swatchTray} aria-hidden="true">
+                <span
+                  className={cn(
+                    styles.swatch,
+                    finish.id === "obsidian" && styles.swatchSlate,
+                    finish.id === "silver" && styles.swatchSilver,
+                    finish.id === "pine" && styles.swatchPine,
+                  )}
+                />
               </span>
-              <span
-                aria-hidden="true"
-                className="w-4 h-4 rounded-sm border shrink-0"
-                style={{
-                  backgroundColor: finish.swatchHex,
-                  borderColor: finish.swatchRimHex,
-                }}
-              />
-              <span className="font-display font-bold uppercase text-[15px] md:text-[16px] tracking-[0.02em]">
-                {finish.name}
-              </span>
-            </div>
-
-            <span className="flex items-center gap-2 font-mono-tech text-[12px] tracking-[0.08em] text-[#A2B2B6]">
-              <span>{finish.shortCode}</span>
-              {isActive && (
-                <span aria-hidden="true" className="text-[#EEF4F6]">
-                  →
+              <span className="min-w-0">
+                <span className="block font-display font-semibold text-[15px] md:text-[16px]">
+                  {finish.name}
                 </span>
-              )}
+                <span className="mt-1 block font-mono-tech text-[10px] tracking-[0.08em] text-[#8DA2A8]">
+                  {finish.metaCode}
+                </span>
+              </span>
             </span>
+            <BlurredIconSwap
+              active={isActive}
+              activeIcon={<Check className="h-[14px] w-[14px]" strokeWidth={1.5} />}
+              inactiveIcon={<Plus className="h-[14px] w-[14px]" strokeWidth={1.35} />}
+              className="h-5 w-5 shrink-0 text-[#CBD8DC]"
+            />
           </button>
         );
       })}

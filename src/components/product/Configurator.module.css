@@ -1,0 +1,189 @@
+.frame {
+  --cfg-outer: 24px;
+  --cfg-pad: 16px;
+  --cfg-inner: max(0px, calc(var(--cfg-outer) - var(--cfg-pad)));
+  --cfg-border-chip: rgba(239, 245, 246, 0.12);
+  --cfg-border-active: rgba(239, 245, 246, 0.22);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(239, 245, 246, 0.1);
+  border-color: oklch(0.95 0.01 210 / 0.1);
+  border-radius: var(--cfg-outer);
+  background: #071417;
+}
+
+.glow {
+  position: absolute;
+  inset: var(--cfg-pad);
+  z-index: -1;
+  border-radius: var(--cfg-inner);
+  opacity: 0;
+  transition: opacity 450ms ease;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.glow[data-active="true"] {
+  opacity: 1;
+}
+
+.glowSlate {
+  background: radial-gradient(ellipse at 50% 42%, #25353a 0%, #0a1d22 100%);
+}
+
+.glowSilver {
+  background: radial-gradient(ellipse at 50% 42%, #344147 0%, #0a1d22 100%);
+}
+
+.glowPine {
+  background: radial-gradient(ellipse at 50% 42%, #263833 0%, #0a1d22 100%);
+}
+
+@supports (color: oklch(0 0 0)) {
+  .glowSlate {
+    background: radial-gradient(
+      ellipse at 50% 42% in oklch,
+      oklch(0.24 0.03 215) 0%,
+      oklch(0.14 0.02 215) 100%
+    );
+  }
+
+  .glowSilver {
+    background: radial-gradient(
+      ellipse at 50% 42% in oklch,
+      oklch(0.3 0.02 215) 0%,
+      oklch(0.14 0.02 215) 100%
+    );
+  }
+
+  .glowPine {
+    background: radial-gradient(
+      ellipse at 50% 42% in oklch,
+      oklch(0.25 0.03 185) 0%,
+      oklch(0.14 0.02 210) 100%
+    );
+  }
+}
+
+.imageLayer {
+  position: absolute;
+  inset: var(--cfg-pad);
+  opacity: 0;
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 28px 56px rgba(0, 0, 0, 0.62));
+}
+
+.imageLayer[data-active="true"] {
+  opacity: 1;
+}
+
+.image {
+  object-fit: contain;
+  user-select: none;
+}
+
+.badge {
+  border: 1px solid var(--cfg-border-chip);
+  border-color: rgba(239, 245, 246, 0.12);
+  border-color: oklch(0.95 0.01 210 / 0.12);
+  border-radius: var(--cfg-inner);
+  background: rgba(7, 20, 23, 0.78);
+}
+
+.bottomTray {
+  padding: 8px;
+  border: 1px solid var(--cfg-border-chip);
+  border-radius: var(--cfg-inner);
+  background: rgba(7, 20, 23, 0.78);
+}
+
+.row {
+  --cfg-row-outer: 16px;
+  --cfg-row-pad: 8px;
+  --cfg-row-inner: max(
+    0px,
+    calc(var(--cfg-row-outer) - var(--cfg-row-pad))
+  );
+  min-height: 72px;
+  border-bottom: 1px solid rgba(239, 245, 246, 0.09);
+  border-radius: var(--cfg-row-outer);
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.row:last-child {
+  border-bottom-color: transparent;
+}
+
+.row[aria-checked="true"] {
+  border: 1px solid rgba(239, 245, 246, 0.22);
+  border-color: oklch(0.95 0.01 210 / 0.22);
+  background: rgba(239, 245, 246, 0.035);
+}
+
+.swatchTray {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 4px;
+  border: 1px solid rgba(239, 245, 246, 0.12);
+  border-radius: var(--cfg-row-outer);
+}
+
+.swatch {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--cfg-row-inner);
+}
+
+.swatchSlate {
+  background: linear-gradient(135deg, #2c353a 0%, #192024 100%);
+}
+
+.swatchSilver {
+  background: linear-gradient(135deg, #c8d3d6 0%, #9aa8ad 100%);
+}
+
+.swatchPine {
+  background: linear-gradient(135deg, #2f423c 0%, #1c2a26 100%);
+}
+
+@supports (color: oklch(0 0 0)) {
+  .swatchSlate {
+    background: linear-gradient(135deg in oklch, #2c353a 0%, #192024 100%);
+  }
+
+  .swatchSilver {
+    background: linear-gradient(135deg in oklch, #c8d3d6 0%, #9aa8ad 100%);
+  }
+
+  .swatchPine {
+    background: linear-gradient(135deg in oklch, #2f423c 0%, #1c2a26 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .imageLayer,
+  .row {
+    transition: none;
+  }
+}

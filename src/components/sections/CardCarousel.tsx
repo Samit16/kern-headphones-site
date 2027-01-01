@@ -1,258 +1,495 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
 import {
-  Bookmark,
-  ChevronLeft,
-  ChevronRight,
-  Disc3,
-  Headphones,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import Image from "next/image";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Maximize2,
+  X,
 } from "lucide-react";
+import { BlurredIconSwap } from "@/components/visuals/BlurredIconSwap";
 import { SHOWCASE_CARDS } from "@/lib/constants/product";
-import { cn } from "@/lib/utils/cn";
+import styles from "./CardCarousel.module.css";
 
-/**
- * Symmetrical 7-card stagger around center peak (offset 0).
- * Slots -3, -2, -1 populate LEFT (bleeding off left edge).
- * Slot 0 is CENTER active peak.
- * Slots +1, +2, +3 populate RIGHT (bleeding off right edge).
- */
-const SLOT_STAGGER_Y: Record<number, number> = {
-  [-3]: -20,
-  [-2]: 28,
-  [-1]: -16,
-  0: -38,
-  1: 24,
-  2: -22,
-  3: 18,
-};
+const INITIAL_INDEX = 2;
+const DESKTOP_OFFSETS = [-2, -1, 0, 1, 2] as const;
 
-const SLOT_SCALE: Record<number, number> = {
-  [-3]: 0.94,
-  [-2]: 0.96,
-  [-1]: 0.98,
-  0: 1.07,
-  1: 0.98,
-  2: 0.96,
-  3: 0.94,
-};
+function getCropStyle(
+  scale: number | undefined,
+  focalPoint: readonly [number, number] | undefined,
+): CSSProperties | undefined {
+  if (!scale || !focalPoint) return undefined;
 
-const SLOT_OPACITY: Record<number, number> = {
-  [-3]: 0.72,
-  [-2]: 0.88,
-  [-1]: 0.96,
-  0: 1,
-  1: 0.96,
-  2: 0.88,
-  3: 0.72,
-};
+  const [x, y] = focalPoint;
+  const translateX = ((0.5 - x) * (scale - 1) * 100).toFixed(2);
+  const translateY = ((0.5 - y) * (scale - 1) * 100).toFixed(2);
+
+  return {
+    transform: `translate(${translateX}%, ${translateY}%) scale(${scale})`,
+    transformOrigin: "center",
+  };
+}
 
 export function CardCarousel() {
-  const [activeIndex, setActiveIndex] = useState(3);
-  const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
+  const [activeIndex, setActiveIndex] = useState(INITIAL_INDEX);
+  const [inspectIndex, setInspectIndex] = useState<number | null>(null);
+  const [isInspecting, setIsInspecting] = useState(false);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const mobileCardRefs = useRef<Array<HTMLElement | null>>([]);
+  const desktopCardRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const selectedCard =
+    inspectIndex === null ? null : SHOWCASE_CARDS[inspectIndex];
 
-  const total = SHOWCASE_CARDS.length;
-  const prev = () => setActiveIndex((i) => (i - 1 + total) % total);
-  const next = () => setActiveIndex((i) => (i + 1) % total);
+  const scrollToMobileCard = useCallback(
+    (index: number, behavior: ScrollBehavior = "smooth") => {
+      const track = mobileTrackRef.current;
+      const card = mobileCardRefs.current[index];
+      if (!track || !card) return;
 
-  const toggleSave = (id: string) => {
-    setSavedIds((prevMap) => ({ ...prevMap, [id]: !prevMap[id] }));
+      const left =
+        card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      track.scrollTo({
+        left,
+        behavior: reducedMotion ? "auto" : behavior,
+      });
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const track = mobileTrackRef.current;
+    if (track && window.matchMedia("(max-width: 1023px)").matches) {
+      requestAnimationFrame(() => scrollToMobileCard(INITIAL_INDEX, "auto"));
+    }
+  }, [scrollToMobileCard]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (inspectIndex !== null && dialog && !dialog.open) {
+      dialog.showModal();
+      setIsInspecting(true);
+      requestAnimationFrame(() => closeRef.current?.focus());
+    }
+  }, [inspectIndex]);
+
+  const selectCard = (index: number, focus = false) => {
+    setActiveIndex(index);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      scrollToMobileCard(index);
+    } else if (focus) {
+      requestAnimationFrame(() => desktopCardRefs.current[index]?.focus());
+    }
   };
 
-  // Ordered deterministically from offset -3 (left edge) to +3 (right edge)
-  const orderedSlots = [-3, -2, -1, 0, 1, 2, 3].map((offset) => {
-    const idx = (activeIndex + offset + total) % total;
-    return { offset, card: SHOWCASE_CARDS[idx], originalIndex: idx };
-  });
+  const goToRelativeCard = (step: number, focus = false) => {
+    const currentIndex = inspectIndex ?? activeIndex;
+    const nextIndex =
+      (currentIndex + step + SHOWCASE_CARDS.length) % SHOWCASE_CARDS.length;
+    selectCard(nextIndex, focus);
+    if (inspectIndex !== null) setInspectIndex(nextIndex);
+  };
+
+  const openInspection = (index: number, trigger: HTMLElement) => {
+    lastTriggerRef.current = trigger;
+    setActiveIndex(index);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      scrollToMobileCard(index);
+    }
+    setInspectIndex(index);
+  };
+
+  const closeInspection = () => {
+    if (dialogRef.current?.open) dialogRef.current.close();
+  };
+
+  const handleDialogClose = () => {
+    setInspectIndex(null);
+    setIsInspecting(false);
+    lastTriggerRef.current?.focus();
+  };
+
+  const handleDesktopCardKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      selectCard(
+        (index + (event.key === "ArrowRight" ? 1 : -1) + SHOWCASE_CARDS.length) %
+          SHOWCASE_CARDS.length,
+        true,
+      );
+    }
+  };
+
+  const handleMobileTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToRelativeCard(event.key === "ArrowRight" ? 1 : -1);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      const index = event.key === "Home" ? 0 : SHOWCASE_CARDS.length - 1;
+      selectCard(index);
+    }
+  };
+
+  const handleMobileScroll = () => {
+    const track = mobileTrackRef.current;
+    if (!track) return;
+
+    const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let nearestIndex = activeIndex;
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    mobileCardRefs.current.forEach((card, index) => {
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - trackCenter);
+      if (distance < nearestDistance) {
+        nearestIndex = index;
+        nearestDistance = distance;
+      }
+    });
+
+    setActiveIndex((current) =>
+      current === nearestIndex ? current : nearestIndex,
+    );
+  };
+
+  const handleMobileCardClick = (
+    index: number,
+    event: MouseEvent<HTMLElement>,
+  ) => {
+    if (activeIndex !== index) {
+      selectCard(index);
+      return;
+    }
+    openInspection(index, event.currentTarget);
+  };
+
+  const handleMobileCardKeyDown = (
+    event: KeyboardEvent<HTMLElement>,
+    index: number,
+  ) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      selectCard(
+        (index + (event.key === "ArrowRight" ? 1 : -1) + SHOWCASE_CARDS.length) %
+          SHOWCASE_CARDS.length,
+      );
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openInspection(index, event.currentTarget);
+    }
+  };
+
+  const handleMobileCardFocus = (index: number) => {
+    if (activeIndex !== index) selectCard(index, false);
+  };
+
+  const handleDesktopCardClick = (
+    index: number,
+    isActive: boolean,
+    event: MouseEvent<HTMLButtonElement>,
+  ) => {
+    if (!isActive) {
+      selectCard(index);
+      return;
+    }
+    openInspection(index, event.currentTarget);
+  };
 
   return (
     <section
       id="carousel"
       data-chapter="carousel"
-      className="relative w-full overflow-hidden py-14 lg:py-20"
+      className={styles.section}
     >
-      {/* Compact aligned header bar directly above the card fan */}
-      <div className="kern-container relative z-20 flex items-center justify-between gap-4 mb-8">
-        <span className="kern-mono-tag text-[12px] text-[#B9785B]">
-          {"// ARCHIVE — 07 SCENES"}
-        </span>
-
-        <div className="flex items-center gap-3">
-          <span className="kern-mono-tag text-[12px] text-[#EEF4F6]/85 mr-1">
-            {SHOWCASE_CARDS[activeIndex].index}
-          </span>
+      <span id="archive" className="absolute" aria-hidden="true" />
+      <header className={`kern-container ${styles.header}`}>
+        <div className={styles.headingGroup}>
+          <h2 className={`font-display ${styles.heading}`}>
+            Finishes &amp; structural details
+          </h2>
+        </div>
+        <div className={styles.navigation}>
           <button
             type="button"
-            onClick={prev}
-            aria-label="Previous showcase card"
-            className="w-10 h-10 rounded-full kern-glass text-[#EEF4F6] flex items-center justify-center hover:bg-[#EEF4F6] hover:text-[#060E12] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]"
+            className={styles.navButton}
+            onClick={() => goToRelativeCard(-1)}
+            aria-label="Previous card"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ArrowLeft width={16} height={16} strokeWidth={1.5} />
           </button>
           <button
             type="button"
-            onClick={next}
-            aria-label="Next showcase card"
-            className="w-10 h-10 rounded-full kern-glass text-[#EEF4F6] flex items-center justify-center hover:bg-[#EEF4F6] hover:text-[#060E12] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEF4F6]"
+            className={styles.navButton}
+            onClick={() => goToRelativeCard(1)}
+            aria-label="Next card"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ArrowRight width={16} height={16} strokeWidth={1.5} />
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Full-bleed MUSE-style stacked backdrop + symmetrical 7-card fan */}
-      <div className="relative w-full py-12 md:py-20 flex items-center justify-center overflow-hidden">
-        {/* Giant 2-line towering backdrop wordmark with vertical silver luminance fade */}
+      <div className={styles.desktopViewport}>
         <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center text-center z-0 overflow-hidden"
+          className={styles.desktopTrack}
+          role="group"
+          aria-label="SYS_01 finishes and structural details"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              goToRelativeCard(event.key === "ArrowRight" ? 1 : -1);
+            } else if (event.key === "Home" || event.key === "End") {
+              event.preventDefault();
+              selectCard(
+                event.key === "Home" ? 0 : SHOWCASE_CARDS.length - 1,
+              );
+            }
+          }}
         >
-          <span className="font-display font-extrabold uppercase bg-gradient-to-b from-[#EEF4F6]/30 to-[#EEF4F6]/10 bg-clip-text text-transparent text-[clamp(5.5rem,15.5vw,18rem)] leading-[0.84] tracking-[-0.055em] whitespace-nowrap">
-            BEYOND
-          </span>
-          <span className="font-display font-extrabold uppercase bg-gradient-to-b from-[#EEF4F6]/28 to-[#EEF4F6]/10 bg-clip-text text-transparent text-[clamp(5.5rem,15.5vw,18rem)] leading-[0.84] tracking-[-0.055em] whitespace-nowrap">
-            SILENCE
-          </span>
-        </div>
-
-        {/* Desktop symmetrical 7-card track sized to bleed Cards #1 and #7 off viewport edges at 1440px */}
-        <div className="hidden md:flex items-center justify-center gap-3.5 md:gap-5 relative z-10 w-max min-w-full py-12">
-          {orderedSlots.map(({ offset, card, originalIndex }) => {
+          {DESKTOP_OFFSETS.map((offset) => {
+            const index =
+              (activeIndex + offset + SHOWCASE_CARDS.length) %
+              SHOWCASE_CARDS.length;
+            const card = SHOWCASE_CARDS[index];
             const isActive = offset === 0;
-            const isSaved = Boolean(savedIds[card.id]);
 
             return (
-              <motion.article
+              <article
+                className={styles.desktopCard}
+                data-depth={Math.abs(offset)}
                 key={card.id}
-                layout
-                onClick={() => setActiveIndex(originalIndex)}
-                animate={{
-                  y: SLOT_STAGGER_Y[offset],
-                  scale: SLOT_SCALE[offset],
-                  opacity: SLOT_OPACITY[offset],
-                }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                drag={isActive ? "x" : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.18}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -50) next();
-                  else if (info.offset.x > 50) prev();
-                }}
-                className={cn(
-                  "relative shrink-0 w-[228px] lg:w-[258px] xl:w-[274px] aspect-[3/4] rounded-2xl overflow-hidden border cursor-pointer select-none",
-                  isActive
-                    ? "z-20 border-[#EEF4F6]/55 shadow-[0_32px_72px_rgba(2,6,8,0.88),0_0_24px_rgba(238,244,246,0.08)]"
-                    : "z-10 border-[#EEF4F6]/20 shadow-[0_18px_40px_rgba(2,6,8,0.68)]"
-                )}
               >
-                <Image
-                  src={card.image}
-                  alt={card.alt}
-                  fill
-                  sizes="300px"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#060E12]/88 via-transparent to-[#060E12]/25"
-                />
-
-                {/* Top corner UI overlays */}
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
-                  <span className="kern-glass font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#EEF4F6] px-2.5 py-1 rounded-full">
-                    {card.pill}
+                <button
+                  ref={(element) => {
+                    desktopCardRefs.current[index] = element;
+                  }}
+                  id={`desktop-card-${card.id}`}
+                  type="button"
+                  className={styles.cardAction}
+                  data-stage={card.stage}
+                  aria-pressed={isActive}
+                  aria-label={
+                    isActive ? `Inspect ${card.title}` : `Center ${card.title}`
+                  }
+                  onClick={(event) =>
+                    handleDesktopCardClick(index, isActive, event)
+                  }
+                  onKeyDown={(event) =>
+                    handleDesktopCardKeyDown(event, index)
+                  }
+                >
+                  <Image
+                    src={card.image}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 1279px) 220px, 250px"
+                    className={styles.cardImage}
+                    style={getCropStyle(card.cropScale, card.focalPoint)}
+                  />
+                  <span className={styles.cardTop}>
+                    <span className={styles.cardTag}>{card.pill}</span>
+                    {card.stage === "silver" && (
+                      <span className={styles.silverStamp}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20" />
+                        </svg>
+                        <span>SYS_01, anodized finish</span>
+                      </span>
+                    )}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleSave(card.id);
-                    }}
-                    aria-label={isSaved ? `Unsave ${card.title}` : `Save ${card.title}`}
-                    className={cn(
-                      "w-8 h-8 rounded-full flex items-center justify-center border transition-colors shrink-0",
-                      isSaved
-                        ? "bg-[#EEF4F6] text-[#060E12] border-[#EEF4F6]"
-                        : "kern-glass text-[#EEF4F6] hover:border-[#EEF4F6]/50"
-                    )}
-                  >
-                    <Bookmark className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {/* Bottom frosted dark-glass footer bar */}
-                <div className="absolute bottom-3 left-3 right-3 kern-glass rounded-xl p-3 flex items-center gap-3 z-10">
-                  <div className="w-8 h-8 rounded-lg bg-[#060E12]/85 border border-[#EEF4F6]/20 flex items-center justify-center shrink-0 text-[#EEF4F6]">
-                    {originalIndex % 2 === 0 ? (
-                      <Headphones className="w-4 h-4" />
-                    ) : (
-                      <Disc3 className="w-4 h-4" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-display font-bold uppercase text-[14px] leading-tight tracking-[0.03em] text-[#EEF4F6] truncate">
-                      {card.title}
-                    </p>
-                    <p className="font-mono-tech text-[11px] tracking-[0.06em] uppercase text-[#D6E0E2]/75 mt-0.5 truncate">
-                      {card.subtitle}
-                    </p>
-                  </div>
-                </div>
-              </motion.article>
+                  <span className={styles.cardFooter}>
+                    <span className={styles.cardTitle}>{card.title}</span>
+                    <span className={styles.cardCaption}>{card.caption}</span>
+                  </span>
+                </button>
+              </article>
             );
           })}
         </div>
+      </div>
 
-        {/* Mobile touch-friendly horizontal snap strip */}
-        <div className="md:hidden relative z-10 flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 pb-4 w-full">
-          {SHOWCASE_CARDS.map((card, index) => (
-            <article
-              key={card.id}
-              className="snap-center shrink-0 w-[76vw] max-w-[310px] aspect-[3/4] relative rounded-2xl overflow-hidden border border-[#EEF4F6]/25"
-            >
-              <Image
-                src={card.image}
-                alt={card.alt}
-                fill
-                sizes="76vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#060E12]/88 via-transparent to-[#060E12]/25"
-              />
-              <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                <span className="kern-glass font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#EEF4F6] px-2.5 py-1 rounded-full">
-                  {card.pill}
-                </span>
-                <span className="kern-glass font-mono-tech text-[11px] text-[#D6E0E2]/85 px-2.5 py-1 rounded-full">
-                  {card.index}
-                </span>
-              </div>
-              <div className="absolute bottom-3 left-3 right-3 kern-glass rounded-xl p-3 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#060E12]/85 border border-[#EEF4F6]/20 flex items-center justify-center shrink-0 text-[#EEF4F6]">
-                  {index % 2 === 0 ? (
-                    <Headphones className="w-4 h-4" />
-                  ) : (
-                    <Disc3 className="w-4 h-4" />
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <p className="font-display font-bold uppercase text-[14px] text-[#EEF4F6] truncate">
-                    {card.title}
-                  </p>
-                  <p className="font-mono-tech text-[11px] text-[#D6E0E2]/75 truncate">
-                    {card.subtitle}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
+      <div className={styles.mobileViewport}>
+        <div
+          ref={mobileTrackRef}
+          className={styles.mobileTrack}
+          role="group"
+          aria-label="Swipe through SYS_01 finishes and details"
+          tabIndex={0}
+          onScroll={handleMobileScroll}
+          onKeyDown={handleMobileTrackKeyDown}
+        >
+          {SHOWCASE_CARDS.map((card, index) => {
+            const isActive = activeIndex === index;
+
+            return (
+              <article
+                ref={(element) => {
+                  mobileCardRefs.current[index] = element;
+                }}
+                id={`mobile-card-${card.id}`}
+                key={card.id}
+                className={styles.mobileCard}
+                data-active={isActive}
+              >
+                <button
+                  type="button"
+                  className={styles.cardAction}
+                  data-stage={card.stage}
+                  aria-pressed={isActive}
+                  aria-label={
+                    isActive ? `Inspect ${card.title}` : `Center ${card.title}`
+                  }
+                  onClick={(event) => handleMobileCardClick(index, event)}
+                  onKeyDown={(event) =>
+                    handleMobileCardKeyDown(event, index)
+                  }
+                  onFocus={() => handleMobileCardFocus(index)}
+                >
+                  <Image
+                    src={card.image}
+                    alt={card.alt}
+                    fill
+                    sizes="78vw"
+                    className={styles.cardImage}
+                    style={getCropStyle(card.cropScale, card.focalPoint)}
+                  />
+                  <span className={styles.cardTop}>
+                    <span className={styles.cardTag}>{card.pill}</span>
+                    {card.stage === "silver" && (
+                      <span className={styles.silverStamp}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20" />
+                        </svg>
+                        <span>SYS_01, anodized finish</span>
+                      </span>
+                    )}
+                  </span>
+                  <span className={styles.cardFooter}>
+                    <span className={styles.cardTitle}>{card.title}</span>
+                    <span className={styles.cardCaption}>{card.caption}</span>
+                  </span>
+                </button>
+              </article>
+            );
+          })}
         </div>
       </div>
+
+      <div className={`kern-container ${styles.indexRow}`}>
+        <div
+          className={styles.indexBar}
+          role="img"
+          aria-label={`${SHOWCASE_CARDS[activeIndex].title} selected`}
+        >
+          {SHOWCASE_CARDS.map((card, index) => (
+            <span
+              key={card.id}
+              className={styles.indexSegment}
+              data-active={index === activeIndex}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          className={styles.inspectActive}
+          aria-label={isInspecting ? "Close inspection" : "Inspect active card"}
+          onClick={(event) => {
+            if (isInspecting) {
+              closeInspection();
+              return;
+            }
+            openInspection(activeIndex, event.currentTarget);
+          }}
+        >
+          <BlurredIconSwap
+            active={isInspecting}
+            activeIcon={<X width={14} height={14} strokeWidth={1.75} />}
+            inactiveIcon={
+              <Maximize2 width={14} height={14} strokeWidth={1.35} />
+            }
+            className={styles.inspectActiveIcon}
+          />
+          <span>{isInspecting ? "Close" : "Inspect"}</span>
+        </button>
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className={styles.lightbox}
+        aria-label={
+          selectedCard ? `${selectedCard.title} image inspection` : undefined
+        }
+        onClose={handleDialogClose}
+      >
+        {selectedCard && (
+          <div className={styles.lightboxContent}>
+            <header className={styles.lightboxHeader}>
+              <div>
+                <h3>{selectedCard.title}</h3>
+                <p>{selectedCard.caption}</p>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                className={styles.lightboxButton}
+                aria-label="Close image inspection"
+                onClick={closeInspection}
+              >
+                <X width={18} height={18} strokeWidth={1.75} />
+              </button>
+            </header>
+            <div className={styles.lightboxStage} data-stage={selectedCard.stage}>
+              <Image
+                src={selectedCard.image}
+                alt={selectedCard.alt}
+                fill
+                sizes="100vw"
+                className={styles.lightboxImage}
+              />
+            </div>
+            <footer className={styles.lightboxControls}>
+              <button
+                type="button"
+                className={styles.lightboxButton}
+                aria-label="Previous card"
+                onClick={() => goToRelativeCard(-1)}
+              >
+                <ArrowLeft width={16} height={16} strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                className={styles.lightboxButton}
+                aria-label="Next card"
+                onClick={() => goToRelativeCard(1)}
+              >
+                <ArrowRight width={16} height={16} strokeWidth={1.5} />
+              </button>
+            </footer>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

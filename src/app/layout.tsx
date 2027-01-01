@@ -25,9 +25,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KERN 01 — Precision Acoustic Architecture",
+  title: "KERN SYS_01 · Closed-Back Wireless ANC Monitor",
   description:
-    "Flagship over-ear acoustic hardware. Machined 6061-T6 aluminium, 40mm beryllium-coated drivers, -45dB adaptive isolation.",
+    "Closed-back wireless ANC monitor with a 40 mm beryllium-coated driver, 265 g milled alloy chassis, wired 20 Hz–40 kHz response, up to 45 dB hybrid ANC, up to 48 hours wireless playback with ANC off or standard, and 192 kHz / 24-bit wired USB-C audio. Core specifications are provisional pending lab verification.",
 };
 
 export const viewport: Viewport = {
@@ -46,22 +46,6 @@ export default function RootLayout({
       className={`${display.variable} ${inter.variable} ${mono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[#060E12] text-[#EEF4F6]">
-        {/* Analog cinema film-grain overlay (2.8% opacity) */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-40 h-full w-full opacity-[0.03]"
-        >
-          <filter id="kern-film-grain">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.82"
-              numOctaves="3"
-              stitchTiles="stitch"
-            />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#kern-film-grain)" />
-        </svg>
-
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

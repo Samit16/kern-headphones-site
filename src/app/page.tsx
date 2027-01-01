@@ -16,11 +16,11 @@ export default function HomePage() {
         className="relative flex flex-col w-full"
         style={{
           background: [
-            "radial-gradient(ellipse 90% 45% at 50% 8%, rgba(23, 43, 72, 0.55) 0%, transparent 70%)",
-            "radial-gradient(ellipse 85% 40% at 25% 28%, rgba(36, 70, 83, 0.42) 0%, transparent 72%)",
-            "radial-gradient(ellipse 90% 42% at 70% 48%, rgba(41, 72, 63, 0.36) 0%, transparent 70%)",
-            "radial-gradient(ellipse 80% 38% at 45% 74%, rgba(16, 47, 56, 0.44) 0%, transparent 70%)",
-            "linear-gradient(180deg, #060E12 0%, #071419 35%, #091713 62%, #060E12 100%)",
+            "radial-gradient(ellipse 90% 45% at 50% 8% in oklch, rgba(23, 43, 72, 0.55) 0%, transparent 70%)",
+            "radial-gradient(ellipse 85% 40% at 25% 28% in oklch, rgba(36, 70, 83, 0.42) 0%, transparent 72%)",
+            "radial-gradient(ellipse 90% 42% at 70% 48% in oklch, rgba(41, 72, 63, 0.36) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 38% at 45% 74% in oklch, rgba(16, 47, 56, 0.44) 0%, transparent 70%)",
+            "linear-gradient(180deg in oklch, #060E12 0%, #071419 35%, #091713 62%, #060E12 100%)",
           ].join(", "),
         }}
       >

@@ -9,8 +9,6 @@ export const PALETTE = {
   },
   accents: {
     burnishedCopper: "#B9785B",
-    mutedRose: "#C16C72",
-    dustyViolet: "#765A80",
   },
   neutrals: {
     coolMist: "#D6E0E2",
@@ -35,7 +33,6 @@ export const CHAPTER_ATMOSPHERES = {
   invisible: {
     from: PALETTE.environments.petrolDepth,
     to: "#162030",
-    accent: PALETTE.accents.dustyViolet,
   },
   human: {
     from: PALETTE.environments.forest,
