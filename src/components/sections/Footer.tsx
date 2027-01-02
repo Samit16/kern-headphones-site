@@ -74,7 +74,7 @@ export function Footer() {
     <footer
       id="footer"
       data-chapter="footer"
-      className="relative w-full bg-[#071619] text-[#F2F7F8] overflow-x-clip"
+      className="relative w-full bg-transparent text-[#F2F7F8] overflow-x-clip"
     >
       {/* BAND 1 · Top Navigation and Drop Dispatch */}
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 pt-10 md:pt-12 pb-8 md:pb-10">
@@ -244,7 +244,7 @@ export function Footer() {
       </div>
 
       {/* BAND 3: Panoramic KERN wordmark seated cleanly just above the dune peaks */}
-      <div className="relative w-full h-[290px] sm:h-[330px] lg:h-[370px] xl:h-[400px] overflow-hidden bg-[#071619]">
+      <div className="relative w-full h-[290px] sm:h-[330px] lg:h-[370px] xl:h-[400px] overflow-hidden bg-transparent">
         {/* Hidden SVG clipPath traced along exact horizon ridge of public/images/Footer kern.png */}
         <svg aria-hidden="true" className="absolute w-0 h-0 overflow-hidden">
           <defs>
@@ -260,7 +260,7 @@ export function Footer() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[44%] z-10"
           style={{
             background:
-              "linear-gradient(180deg in oklch, #071619 0%, rgba(7, 22, 25, 0.65) 45%, transparent 100%)",
+              "linear-gradient(180deg in oklch, var(--kern-void-slate) 0%, rgba(6, 14, 18, 0.65) 45%, transparent 100%)",
           }}
         />
 

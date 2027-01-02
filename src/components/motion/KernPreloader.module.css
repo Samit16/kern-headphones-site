@@ -17,7 +17,7 @@
   grid-template-rows: auto 1fr auto;
   align-items: end;
   padding: clamp(24px, 4vw, 56px);
-  background: #071417;
+  background: var(--kern-void-slate);
   opacity: 1;
   pointer-events: auto;
   transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);

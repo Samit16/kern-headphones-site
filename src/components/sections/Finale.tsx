@@ -9,10 +9,6 @@ export function Finale() {
         id="finale"
         data-chapter="finale"
         className="relative w-full overflow-hidden py-20 md:py-24 lg:py-28 min-h-[62svh] flex flex-col justify-center"
-        style={{
-          background:
-            "linear-gradient(180deg, #071417 0%, #050E11 100%)",
-        }}
       >
         <div
           aria-hidden="true"
@@ -28,11 +24,7 @@ export function Finale() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 65% at 50% 72% in oklch, rgba(36, 70, 83, 0.5) 0%, #071619 72%, #071619 100%)",
-          }}
+          className="kern-finale-atmosphere pointer-events-none absolute inset-0"
         />
 
         <div className="relative z-10 w-full px-4 md:px-10 text-center flex flex-col items-center">

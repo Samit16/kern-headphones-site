@@ -17,13 +17,6 @@
   position: relative;
   width: 100%;
   color: var(--s5-ice);
-  background: linear-gradient(
-    180deg,
-    #091713 0%,
-    #071417 16%,
-    #071417 84%,
-    #071417 100%
-  );
 }
 
 .container {
@@ -404,16 +397,6 @@
 }
 
 @supports (color: oklch(0 0 0)) {
-  .section {
-    background: linear-gradient(
-      180deg in oklch,
-      oklch(0.14 0.018 205) 0%,
-      oklch(0.14 0.02 215) 16%,
-      oklch(0.14 0.02 215) 84%,
-      oklch(0.14 0.02 215) 100%
-    );
-  }
-
   .divider,
   .bottomRail {
     border-top-color: var(--s5-border-oklch);

@@ -60,7 +60,7 @@ export function Navbar() {
   useEffect(() => {
     const aliasToSection: Record<string, string> = {
       acoustics: "editorial-stats",
-      archive: "carousel",
+      controls: "controls",
       configurator: "expression",
       specs: "bento-specs",
     };

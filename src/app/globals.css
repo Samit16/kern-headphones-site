@@ -129,6 +129,71 @@ body {
   font-synthesis: none;
 }
 
+.kern-site-atmosphere {
+  background-color: var(--kern-void-slate);
+  background-image:
+    radial-gradient(
+      ellipse 112% 24% at 76% 22%,
+      rgba(16, 47, 56, 0.18) 0%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 104% 22% at 24% 68%,
+      rgba(12, 31, 38, 0.2) 0%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      var(--kern-void-slate) 0%,
+      var(--kern-void-teal) 52%,
+      var(--kern-void-slate) 100%
+    );
+}
+
+.kern-finale-atmosphere {
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 72%,
+    rgba(16, 47, 56, 0.16) 0%,
+    transparent 78%
+  );
+}
+
+@supports (
+  background: radial-gradient(
+    ellipse at center in oklch,
+    oklch(0.2 0.03 215),
+    transparent
+  )
+) {
+  .kern-site-atmosphere {
+    background-image:
+      radial-gradient(
+        ellipse 112% 24% at 76% 22% in oklch,
+        color-mix(in oklch, var(--kern-petrol-depth) 18%, transparent) 0%,
+        transparent 76%
+      ),
+      radial-gradient(
+        ellipse 104% 22% at 24% 68% in oklch,
+        color-mix(in oklch, var(--kern-panel-surface) 20%, transparent) 0%,
+        transparent 78%
+      ),
+      linear-gradient(
+        180deg in oklch,
+        var(--kern-void-slate) 0%,
+        var(--kern-void-teal) 52%,
+        var(--kern-void-slate) 100%
+      );
+  }
+
+  .kern-finale-atmosphere {
+    background: radial-gradient(
+      ellipse 75% 65% at 50% 72% in oklch,
+      color-mix(in oklch, var(--kern-petrol-depth) 16%, transparent) 0%,
+      transparent 78%
+    );
+  }
+}
+
 dt,
 dd,
 time,
@@ -328,16 +393,26 @@ button {
 }
 
 [data-hero-stage] {
-  background:
-    radial-gradient(ellipse 56% 52% at 54% 48%, rgba(110, 155, 168, 0.13) 0%, transparent 70%),
-    linear-gradient(180deg, #09181D 0%, #071417 55%, #050E11 100%);
+  background: radial-gradient(
+    ellipse 56% 52% at 54% 48%,
+    rgba(16, 47, 56, 0.18) 0%,
+    transparent 70%
+  );
 }
 
-@supports (background: linear-gradient(180deg in oklch, #09181D, #050E11)) {
+@supports (
+  background: radial-gradient(
+    ellipse at center in oklch,
+    oklch(0.2 0.03 215),
+    transparent
+  )
+) {
   [data-hero-stage] {
-    background:
-      radial-gradient(ellipse 56% 52% at 54% 48% in oklch, rgba(110, 155, 168, 0.13) 0%, transparent 70%),
-      linear-gradient(180deg in oklch, oklch(0.18 0.025 212) 0%, oklch(0.14 0.02 215) 55%, oklch(0.11 0.018 215) 100%);
+    background: radial-gradient(
+      ellipse 56% 52% at 54% 48% in oklch,
+      color-mix(in oklch, var(--kern-petrol-depth) 18%, transparent) 0%,
+      transparent 70%
+    );
   }
 }
 

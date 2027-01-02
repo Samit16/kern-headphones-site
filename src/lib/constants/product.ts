@@ -31,18 +31,6 @@ export interface SwissMetric {
   isPlaceholder?: boolean;
 }
 
-export interface ShowcaseCardItem {
-  id: string;
-  title: string;
-  pill: string;
-  caption: string;
-  image: string;
-  alt: string;
-  stage: "slate" | "teal" | "pine" | "silver" | "navy";
-  cropScale?: number;
-  focalPoint?: readonly [number, number];
-}
-
 export interface SpecMatrixRow {
   label: string;
   value: string;
@@ -56,7 +44,7 @@ export const PRODUCT_ASSETS = {
 
 export const NAV_LINKS = [
   { label: "ACOUSTICS", href: "#acoustics", chapterId: "acoustics" },
-  { label: "ARCHIVE", href: "#archive", chapterId: "archive" },
+  { label: "CONTROLS", href: "#controls", chapterId: "controls" },
   { label: "FINISH", href: "#configurator", chapterId: "configurator" },
   { label: "SPECS", href: "#specs", chapterId: "specs" },
 ] as const;
@@ -90,59 +78,6 @@ export const SWISS_INDEX_METRICS: SwissMetric[] = [
     unit: "kHz",
     pillar: "WIRED USB-C",
     detail: "24-bit wired USB-C audio",
-  },
-];
-
-/* Five SYS_01 finishes and hardware details for the product archive. */
-export const SHOWCASE_CARDS: ShowcaseCardItem[] = [
-  {
-    id: "obsidian-slate",
-    title: "OBSIDIAN SLATE",
-    pill: "Slate",
-    caption: "Slate anodized finish over milled aluminum",
-    image: ASSET_MANIFEST.finishObsidian.currentSrc,
-    alt: "KERN SYS_01 in Obsidian Slate, three-quarter studio render",
-    stage: "slate",
-  },
-  {
-    id: "acoustic-grille",
-    title: "ACOUSTIC GRILLE",
-    pill: "Detail",
-    caption: "Perforated outer shell and recessed mic ports",
-    image: ASSET_MANIFEST.finishObsidian.currentSrc,
-    alt: "Close detail of the SYS_01 Obsidian Slate earcup grille and side ports",
-    stage: "teal",
-    cropScale: 2.3,
-    focalPoint: [0.64, 0.52],
-  },
-  {
-    id: "pine-titanium",
-    title: "PINE TITANIUM",
-    pill: "Pine",
-    caption: "Muted pine-slate metallic finish",
-    image: ASSET_MANIFEST.finishPine.currentSrc,
-    alt: "KERN SYS_01 in Pine Titanium, three-quarter studio render",
-    stage: "pine",
-  },
-  {
-    id: "anodized-silver",
-    title: "ANODIZED SILVER",
-    pill: "Silver",
-    caption: "Anodized Silver satin aluminum finish",
-    image: ASSET_MANIFEST.finishSilver.currentSrc,
-    alt: "KERN SYS_01 in Anodized Silver, three-quarter studio render",
-    stage: "silver",
-  },
-  {
-    id: "yoke-hinge",
-    title: "YOKE & HINGE",
-    pill: "Assembly",
-    caption: "Machined pivot assembly beside the cushion seam",
-    image: ASSET_MANIFEST.finishSilver.currentSrc,
-    alt: "Close detail of the SYS_01 Anodized Silver yoke pivot and cushion seam",
-    stage: "navy",
-    cropScale: 2.25,
-    focalPoint: [0.54, 0.62],
   },
 ];
 

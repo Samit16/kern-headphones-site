@@ -49,9 +49,6 @@ export function initChapterAnimations(isDesktop: boolean) {
     }
   }
 
-  // Note: CardCarousel owns all card transforms via Framer Motion
-  // so GSAP intentionally does NOT mutate [data-carousel-card] nodes.
-
   // Asymmetric specification grid
   const bento = document.querySelector<HTMLElement>(
     "[data-chapter='bento-specs']"

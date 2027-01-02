@@ -14,10 +14,6 @@ export function Hero() {
         aria-hidden="true"
         data-hero-stage
         className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 56% 52% at 54% 48%, rgba(110, 155, 168, 0.13) 0%, transparent 70%), linear-gradient(180deg, #09181D 0%, #071417 55%, #050E11 100%)",
-        }}
       />
 
       {/* Centerpiece Layer Stack (z-10 wordmark / z-20 headphones / z-30 glass bubbles) */}
