@@ -209,7 +209,7 @@ export function BentoSpecs() {
             </p>
           </div>
 
-          <button ref={triggerRef} type="button" className={styles.drawerTrigger} onClick={openDrawer}>
+          <button ref={triggerRef} type="button" className={`${styles.drawerTrigger} kern-liquid-glass`} onClick={openDrawer}>
             <span>Full specifications</span>
             <ArrowRight width={16} height={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -250,7 +250,7 @@ export function BentoSpecs() {
         </div>
 
         <div className={styles.drawerFooter}>
-          <button type="button" className={styles.copyButton} onClick={handleCopy}>
+          <button type="button" className={`${styles.copyButton} kern-liquid-glass`} onClick={handleCopy}>
             <BlurredIconSwap
               active={copied}
               activeIcon={<Check width={16} height={16} strokeWidth={1.75} />}

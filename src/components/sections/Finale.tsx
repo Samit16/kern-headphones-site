@@ -38,7 +38,7 @@ export function Finale() {
         <div className="relative z-10 w-full px-4 md:px-10 text-center flex flex-col items-center">
           <h2
             data-finale-headline
-            className="font-display font-semibold uppercase text-balance max-w-[16ch] md:max-w-[18ch] lg:max-w-[19ch] text-[clamp(2.8rem,8vw,7.5rem)] leading-[0.9] tracking-[-0.035em] pb-[0.12em]"
+            className="font-display font-bold uppercase text-balance max-w-[16ch] md:max-w-[18ch] lg:max-w-[19ch] text-[clamp(2.8rem,8vw,7.5rem)] leading-[0.96] tracking-[-0.03em] pb-[0.12em]"
             style={{
               background:
                 "linear-gradient(180deg, #EFF5F6 0%, #B5C7CC 100%)",

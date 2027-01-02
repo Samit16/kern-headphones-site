@@ -6,10 +6,11 @@ import { Expression } from "@/components/sections/Expression";
 import { BentoSpecs } from "@/components/sections/BentoSpecs";
 import { Finale } from "@/components/sections/Finale";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
+import { KernPreloader } from "@/components/motion/KernPreloader";
 
 export default function HomePage() {
   return (
-    <>
+    <KernPreloader>
       <Navbar />
       <main
         id="main-content"
@@ -32,6 +33,6 @@ export default function HomePage() {
         <Finale />
       </main>
       <ScrollAnimations />
-    </>
+    </KernPreloader>
   );
 }

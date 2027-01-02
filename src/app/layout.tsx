@@ -24,6 +24,40 @@ export default function RootLayout({
       className="h-full"
     >
       <body className="min-h-full flex flex-col bg-[#060E12] text-[#EEF4F6]">
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          style={{
+            position: "absolute",
+            width: 0,
+            height: 0,
+            pointerEvents: "none",
+          }}
+        >
+          <defs>
+            <filter id="kern-liquid-glass" colorInterpolationFilters="sRGB">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.012"
+                numOctaves="1"
+                seed="7"
+                result="glass-noise"
+              />
+              <feGaussianBlur
+                in="glass-noise"
+                stdDeviation="3"
+                result="soft-noise"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="soft-noise"
+                scale="4"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+        </svg>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

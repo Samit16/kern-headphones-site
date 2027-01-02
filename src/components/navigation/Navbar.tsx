@@ -167,8 +167,8 @@ export function Navbar() {
 
         {/* Center: Flat navigation tray */}
         <ul
-          className="hidden md:flex items-center gap-1 p-1 rounded-full bg-[#071417]/80 border border-[rgba(239,245,246,0.12)]"
-          style={{ borderColor: "oklch(0.95 0.01 210 / 0.12)" }}
+          data-hero-detail="nav"
+          className="kern-liquid-glass hidden md:flex items-center gap-1 p-1 rounded-full"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeChapter === link.chapterId;

@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @font-face {
@@ -33,7 +34,6 @@
 }
 
 :root {
-  /* Unified Architectural Grid Rails */
   --page-max: 1480px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --radius-outer: 16px;
@@ -45,12 +45,10 @@
   --motion-short: 220ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Tier 1: Deep Anchor Canvas */
   --kern-void-slate: #060e12;
   --kern-void-teal: #071419;
   --kern-void-pine: #091713;
 
-  /* Tier 2: Elevated Panel Surfaces */
   --kern-panel-surface: #0c1f26;
   --kern-petrol-depth: #102f38;
   --kern-midnight-blue: #172b48;
@@ -59,11 +57,9 @@
   --kern-eucalyptus: #45665d;
   --kern-sage-steel: #657c75;
 
-  /* Controlled Accents */
   --kern-burnished-copper: #b9785b;
   --kern-muted-rose: #c16c72;
 
-  /* Tier 4: High-Contrast Cool Off-White / Ice-Silver */
   --kern-ice-white: #eef4f6;
   --kern-cool-mist: #d6e0e2;
   --kern-silver-haze: #a2b2b6;
@@ -133,6 +129,13 @@ body {
   font-synthesis: none;
 }
 
+dt,
+dd,
+time,
+button {
+  font-variant-numeric: tabular-nums;
+}
+
 .font-display {
   font-family: var(--font-display);
 }
@@ -171,7 +174,7 @@ body {
   padding-right: var(--gutter);
 }
 
-/* Readability floor: minimum 11-12px uppercase mono with >=65% contrast */
+/* Readability floor */
 .kern-mono-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -196,7 +199,46 @@ body {
   box-shadow: inset 0 1px 0 rgba(238, 244, 246, 0.10);
 }
 
-/* Tier 2: Elevated dark sheen card with cursor spotlight */
+.kern-liquid-glass {
+  position: relative;
+  background: rgba(10, 29, 34, 0.28);
+  backdrop-filter: blur(12px) saturate(135%) url(#kern-liquid-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(239, 245, 246, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 245, 246, 0.28),
+    inset 0 -1px 0 rgba(141, 162, 168, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.32);
+  transition:
+    background-color 240ms var(--motion-ease),
+    border-color 240ms var(--motion-ease),
+    box-shadow 240ms var(--motion-ease);
+}
+
+.kern-liquid-glass:hover {
+  background: rgba(19, 40, 44, 0.38);
+  border-color: rgba(239, 245, 246, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 245, 246, 0.38),
+    inset 0 -1px 0 rgba(141, 162, 168, 0.14),
+    0 16px 36px rgba(0, 0, 0, 0.40);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .kern-liquid-glass {
+    background: #0a1d22;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kern-liquid-glass {
+    transition: none;
+  }
+}
+
+/* Elevated dark sheen card */
 .kern-sheen-card {
   position: relative;
   background: linear-gradient(
@@ -246,7 +288,7 @@ body {
   opacity: 1;
 }
 
-/* Tier 4: Strategic inverted light accent surface */
+/* Inverted light accent surface */
 .kern-surface-inverted {
   background: linear-gradient(155deg in oklch, #eef4f6 0%, #d6e0e2 100%);
   color: #060e12;
@@ -260,8 +302,7 @@ body {
 }
 
 @keyframes kern-float-y {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0px);
   }
   50% {
@@ -270,8 +311,7 @@ body {
 }
 
 @keyframes kern-float-y-reverse {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0px);
   }
   50% {
@@ -301,6 +341,70 @@ body {
   }
 }
 
+
+/* ==========================================
+   KERN FOOTER WORDMARK — TOP CLIPPING FIX
+========================================== */
+
+.footer-visual {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: clamp(360px, 42vw, 600px);
+
+  padding: clamp(100px, 7vw, 130px) var(--gutter) 0;
+
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.footer-visual h1 {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
+  font-family: var(--font-display);
+  font-size: clamp(72px, 16vw, 250px);
+  font-weight: 700;
+
+  line-height: 1.3;
+  letter-spacing: -0.065em;
+
+  text-align: center;
+  white-space: nowrap;
+
+  margin: 0;
+  padding: 0.12em 0.04em 0.12em;
+
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  .footer-visual {
+    min-height: 280px;
+    padding-top: 65px;
+  }
+
+  .footer-visual h1 {
+    font-size: clamp(58px, 17vw, 125px);
+    letter-spacing: -0.055em;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-visual h1 {
+    font-size: 16vw;
+    letter-spacing: -0.045em;
+  }
+}
+
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

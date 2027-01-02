@@ -28,7 +28,7 @@ export function Expression() {
               <p className="mb-3 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8DA2A8]">
                 SURFACE CONFIGURATOR
               </p>
-              <h2 className="font-display text-[clamp(2.25rem,3.8vw,3.4rem)] font-semibold uppercase leading-[0.96] text-[#EFF5F6]">
+              <h2 className="font-display text-[clamp(2.25rem,3.8vw,3.4rem)] font-bold uppercase leading-[0.96] text-[#EFF5F6]">
                 ONE CHASSIS IN THREE
                 <br />
                 ANODIZED FINISHES

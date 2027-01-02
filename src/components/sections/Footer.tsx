@@ -85,7 +85,7 @@ export function Footer() {
               href="#hero"
               className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECF3F4] rounded-sm"
             >
-              <span className="block font-display font-black text-[34px] leading-none tracking-[0.04em] uppercase text-[#F2F7F8] origin-left scale-x-[1.08]">
+              <span className="block font-display font-bold text-[34px] leading-none tracking-[0.04em] uppercase text-[#F2F7F8] origin-left scale-x-[1.08]">
                 KERN
               </span>
               <span className="block mt-1.5 font-sans font-normal text-[10.5px] leading-none tracking-[0.22em] uppercase text-[#92A8AE]">
@@ -213,7 +213,7 @@ export function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="text-[11.5px] tracking-[0.08em] uppercase text-[#92A8AE]/85">
+            <p className="font-mono-tech text-[11.5px] tracking-[0.14em] uppercase text-[#92A8AE]/85">
               DESIGN &amp; ENGINEERING BY KERN STUDIO
             </p>
 
@@ -243,7 +243,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* BAND 3: Panoramic rising KERN wordmark and dune occlusion */}
+      {/* BAND 3: Panoramic KERN wordmark seated cleanly just above the dune peaks */}
       <div className="relative w-full h-[290px] sm:h-[330px] lg:h-[370px] xl:h-[400px] overflow-hidden bg-[#071619]">
         {/* Hidden SVG clipPath traced along exact horizon ridge of public/images/Footer kern.png */}
         <svg aria-hidden="true" className="absolute w-0 h-0 overflow-hidden">
@@ -285,14 +285,14 @@ export function Footer() {
             }}
           />
 
-          {/* z-20: Bright solid KERN wordmark */}
+          {/* z-20: Monumental KERN wordmark towering wide and nested into the dune ridge */}
           <div
             data-footer-kern
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-x-0 top-[23%] flex justify-center z-20 will-change-transform"
+            className="pointer-events-none select-none absolute inset-x-0 top-[27%] flex justify-center z-20 will-change-transform"
           >
             <span
-              className="font-display font-black uppercase text-[clamp(4.2rem,13.5vw,15.5rem)] leading-[0.82] tracking-[-0.03em] bg-clip-text text-transparent origin-center scale-x-[1.48]"
+              className="font-display font-bold uppercase text-[clamp(5.2rem,17.5vw,21rem)] leading-[1.15] -translate-y-12 tracking-[-0.03em] bg-clip-text text-transparent origin-center scale-x-[1.22]"
               style={{
                 backgroundImage:
                   "linear-gradient(180deg in oklch, #EFF5F6 0%, #DCE6E9 55%, #C8D7DB 100%)",
@@ -317,7 +317,7 @@ export function Footer() {
             />
           </div>
 
-          {/* z-30: Low-lying bottom mist */}
+          {/* z-30: Low-lying horizon mist */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-[46%] h-[16%] z-30"

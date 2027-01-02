@@ -68,7 +68,7 @@
   color: var(--kern-s3-ice);
   font-size: clamp(1.9rem, 3.8vw, 3.2rem);
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1;
   overflow-wrap: break-word;
@@ -316,6 +316,8 @@
   color: var(--kern-s3-ice);
   font-family: var(--font-mono);
   font-size: 12px;
+  font-feature-settings: "case" 1;
+  font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
 
@@ -361,7 +363,7 @@
   color: var(--kern-s3-ice);
   font-family: var(--font-body);
   font-size: clamp(16px, 1.4vw, 20px);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.015em;
   line-height: 1.15;
   overflow-wrap: break-word;

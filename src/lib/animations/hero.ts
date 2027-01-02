@@ -87,7 +87,6 @@ export function initHeroAnimations(isDesktop: boolean) {
       bgType,
       {
         yPercent: 10,
-        opacity: 0.4,
         ease: "none",
       },
       0

@@ -6,6 +6,7 @@ export function Hero() {
     <section
       id="hero"
       data-chapter="hero"
+      data-hero-reveal
       className="relative h-[100vh] h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-[72px]"
     >
       {/* z-0: Deep slate-teal studio background + centered-right radial atmospheric glow */}
@@ -26,7 +27,7 @@ export function Hero() {
           <div
             aria-hidden="true"
             data-hero-bg-type
-            className="pointer-events-none select-none absolute inset-x-0 isolate flex items-center justify-center z-10 -translate-y-[6%]"
+            className="pointer-events-none select-none absolute inset-x-0 isolate overflow-visible flex max-w-full items-center justify-center z-10 -translate-y-[6%]"
           >
             <div
               aria-hidden="true"
@@ -36,7 +37,7 @@ export function Hero() {
                   "radial-gradient(ellipse at 50% 58%, rgba(7,20,23,0.38) 0%, transparent 58%)",
               }}
             />
-            <h1 className="font-display font-black uppercase text-[clamp(4.6rem,16.5vw,18.5rem)] leading-[0.82] tracking-[0.04em] bg-clip-text text-transparent origin-center scale-x-[1.55] whitespace-nowrap"
+            <h1 className="font-display font-bold uppercase text-[clamp(4.6rem,14.5vw,17.5rem)] leading-[1.0] tracking-[-0.03em] px-2 py-4 bg-clip-text text-transparent origin-center scale-x-[1.0] sm:scale-x-[1.48] whitespace-nowrap overflow-visible"
               style={{
                 backgroundImage:
                   "linear-gradient(180deg, #EFF5F6 0%, #9AB0B6 62%, #637A81 100%), linear-gradient(180deg in oklch, oklch(0.96 0.008 210) 0%, oklch(0.76 0.025 205) 62%, oklch(0.56 0.035 205) 100%)",
@@ -91,13 +92,24 @@ export function Hero() {
             CNC-machined aluminum acoustic housings tuned for uncolored
             monitoring and long listening sessions.
           </p>
-          <p className="mt-2 whitespace-nowrap font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8]">
+          <p
+            data-hero-detail="model"
+            className="mt-2 whitespace-nowrap font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8]"
+          >
             {"SYS_01 // CLOSED-BACK WIRELESS MONITOR"}
           </p>
+          <a
+            href="#configurator"
+            data-hero-detail="cta"
+            className="kern-liquid-glass mt-4 inline-flex min-h-11 items-center justify-center rounded-full px-5 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#EFF5F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]"
+          >
+            CONFIGURE SYS_01
+          </a>
         </div>
 
         <p
           data-hero-id
+          data-hero-detail="spec"
           className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#8DA2A8] sm:text-right"
         >
           20HZ–40KHZ · 40MM BERYLLIUM

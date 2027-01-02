@@ -1,0 +1,212 @@
+.root {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+.content {
+  min-height: 100%;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: end;
+  padding: clamp(24px, 4vw, 56px);
+  background: #071417;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.root[data-intro-state="revealing"] .overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.root[data-intro-state="revealing"] .counterGroup {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: #eff5f6;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.model {
+  color: #6f848a;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-feature-settings: "case" 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.counterGroup {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  display: grid;
+  width: min(100%, 420px);
+  gap: 20px;
+}
+
+.counter {
+  color: #eff5f6;
+  font-family: var(--font-body);
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.track {
+  display: block;
+  width: min(100%, 320px);
+  height: 1px;
+  overflow: hidden;
+  background: #13282c;
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #cbd8dc;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 50ms linear;
+}
+
+.status {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  margin: 0;
+  color: #6f848a;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-feature-settings: "case" 1;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.root[data-intro-state="loading"] :global([data-hero-reveal]) {
+  filter: blur(22px) brightness(0.45);
+  opacity: 0.25;
+  transform: scale(1.06);
+}
+
+.root[data-intro-state="revealing"] :global([data-hero-reveal]) {
+  filter: blur(0) brightness(1);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    filter 1350ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1350ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1350ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+.root[data-intro-state="loading"] :global([data-hero-detail]) {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.root[data-intro-state="revealing"] :global([data-hero-detail]) {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 320ms,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 320ms;
+}
+
+.root[data-intro-state="revealing"] :global([data-hero-detail="nav"]) {
+  transition-delay: 280ms;
+}
+
+.root[data-intro-state="revealing"] :global([data-hero-detail="model"]) {
+  transition-delay: 350ms;
+}
+
+.root[data-intro-state="revealing"] :global([data-hero-detail="cta"]) {
+  transition-delay: 400ms;
+}
+
+.root[data-intro-state="revealing"] :global([data-hero-detail="spec"]) {
+  transition-delay: 350ms;
+}
+
+body:has([data-kern-intro][data-intro-state="loading"]),
+body:has([data-kern-intro][data-intro-state="revealing"]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    transition-duration: 250ms !important;
+  }
+
+  .root[data-intro-state="revealing"] .counterGroup {
+    transition-duration: 250ms !important;
+  }
+
+  .root[data-intro-state="loading"] :global([data-hero-reveal]) {
+    filter: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  .root[data-intro-state="revealing"] :global([data-hero-reveal]) {
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition: opacity 250ms ease;
+    transition-duration: 250ms !important;
+    will-change: opacity;
+  }
+
+  .root[data-intro-state="revealing"] :global([data-hero-detail]) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .counterGroup {
+    grid-column: 1;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .status {
+    grid-column: 1;
+    max-width: 25ch;
+    font-size: 9px;
+  }
+}

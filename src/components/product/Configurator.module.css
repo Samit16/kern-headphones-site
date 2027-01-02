@@ -118,8 +118,8 @@
     0px,
     calc(var(--cfg-row-outer) - var(--cfg-row-pad))
   );
-  min-height: 72px;
-  border-bottom: 1px solid rgba(239, 245, 246, 0.09);
+  min-height: 112px;
+  border: 1px solid transparent;
   border-radius: var(--cfg-row-outer);
   transition:
     border-color 180ms ease,
@@ -127,21 +127,17 @@
     background-color 180ms ease;
 }
 
-.row:last-child {
-  border-bottom-color: transparent;
-}
-
 .row[aria-checked="true"] {
   border: 1px solid rgba(239, 245, 246, 0.22);
   border-color: oklch(0.95 0.01 210 / 0.22);
-  background: rgba(239, 245, 246, 0.035);
+  background: rgba(239, 245, 246, 0.06);
 }
 
 .swatchTray {
   display: grid;
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   place-items: center;
   padding: 4px;
   border: 1px solid rgba(239, 245, 246, 0.12);

@@ -52,7 +52,7 @@ export function FinishSelector({
     <div
       role="radiogroup"
       aria-label="Select KERN SYS_01 finish"
-      className="flex flex-col"
+      className="kern-liquid-glass flex w-full flex-wrap items-stretch gap-1 rounded-[22px] p-1"
     >
       {finishes.map((finish) => {
         const isActive = finish.id === activeId;
@@ -68,13 +68,13 @@ export function FinishSelector({
             onKeyDown={(event) => handleKeyDown(event, finishes.indexOf(finish))}
             className={cn(
               styles.row,
-              "flex w-full items-center justify-between gap-4 px-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]",
+              "relative flex min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-1.5 px-2 py-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFF5F6]",
               isActive
                 ? "text-[#EFF5F6]"
                 : "text-[#CBD8DC] hover:text-[#EFF5F6]"
             )}
           >
-            <span className="flex min-w-0 items-center gap-3">
+            <span className="flex min-w-0 flex-col items-center gap-1.5">
               <span className={styles.swatchTray} aria-hidden="true">
                 <span
                   className={cn(
@@ -86,10 +86,10 @@ export function FinishSelector({
                 />
               </span>
               <span className="min-w-0">
-                <span className="block font-brukt text-[18px] md:text-[20px] tracking-[-0.01em]">
+                <span className="block font-brukt text-[12px] leading-tight tracking-[-0.01em]">
                   {finish.name}
                 </span>
-                <span className="mt-1 block font-mono-tech text-[10px] tracking-[0.08em] text-[#8DA2A8]">
+                <span className="mt-1 block font-mono-tech text-[9px] leading-tight tracking-[0.04em] text-[#8DA2A8]">
                   {finish.metaCode}
                 </span>
               </span>
@@ -98,7 +98,7 @@ export function FinishSelector({
               active={isActive}
               activeIcon={<Check className="h-[14px] w-[14px]" strokeWidth={1.5} />}
               inactiveIcon={<Plus className="h-[14px] w-[14px]" strokeWidth={1.35} />}
-              className="h-5 w-5 shrink-0 text-[#CBD8DC]"
+              className="absolute right-2 top-2 h-4 w-4 text-[#CBD8DC]"
             />
           </button>
         );
